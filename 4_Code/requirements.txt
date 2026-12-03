@@ -1,0 +1,18 @@
+# SunShift research pipeline. Python 3.10-3.12.
+# GPU users (Colab): torch/torchvision come preinstalled; just pip install the rest.
+torch>=2.2
+torchvision>=0.17
+timm>=1.0
+transformers>=4.40      # MONET concept probe (zero-shot CLIP)
+opencv-python>=4.8      # includes cv2.aruco (ArucoDetector API)
+numpy>=1.26
+scipy>=1.11
+pandas>=2.1
+scikit-learn>=1.4
+statsmodels>=0.14
+matplotlib>=3.8
+pillow>=10.2
+imagehash>=4.3
+pyyaml>=6.0
+openpyxl>=3.1
+tqdm>=4.66

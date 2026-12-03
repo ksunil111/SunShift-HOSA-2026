@@ -1,0 +1,74 @@
+# SunShift configuration. Every script reads this file (override with --config).
+# Units: mm for physical geometry, mg/cm^2 for film dose, px for images.
+
+paths:
+  isic_dir: data/isic2019            # 00_download_isic.py writes here
+  splits_csv: data/splits.csv        # 01_build_splits.py
+  phantoms_csv: data/phantoms.csv    # 01_build_splits.py (the printed lesion set)
+  print_dir: data/print              # 02_make_print_sheets.py (PDF + PNG pages)
+  capture_plan_csv: data/capture_plan.csv
+  raw_capture_dir: data/captures/raw         # phone photos go here (any filenames)
+  capture_log_csv: data/captures/capture_log.csv   # one row per photo, filled during capture
+  plate_log_csv: data/captures/plate_log.csv       # one row per prepared plate (weights, times)
+  rectified_dir: data/captures/rectified     # 04_rectify.py
+  qc_csv: data/captures/qc.csv
+  film_params_json: data/film_params.json    # 05_fit_optics.py
+  models_dir: models
+  predictions_csv: results/predictions.csv   # 06_infer.py
+  results_dir: results                       # 07_analyze.py
+
+dataset:
+  classes: [MEL, NV]          # binary task: melanoma (1) vs melanocytic nevus (0)
+  phantom_pool_frac: 0.12     # fraction of lesion groups held out as phantom candidates (never trained on)
+  val_frac: 0.15              # fraction of remaining groups used for validation / threshold setting
+  n_phantoms_per_class: 60    # 60 MEL + 60 NV = 120 printed lesions (see 08_power.py)
+  min_side_px: 450            # skip tiny source images
+  phash_max_hamming: 6        # near-duplicate threshold vs training images
+  seed: 20261202
+
+geometry:                     # printed tile layout (US Letter, 600 dpi)
+  dpi: 600
+  page_mm: [215.9, 279.4]
+  image_mm: 30.0              # printed lesion square
+  marker_mm: 6.0              # ArUco marker side
+  marker_center_mm: 25.0      # marker centres at (+-25, +-25) mm from tile centre
+  tile_pitch_mm: 62.0
+  grid: [3, 4]                # columns x rows -> 12 tiles per page
+  aruco_dict: DICT_5X5_1000   # ids 4k..4k+3 identify tile k (TL, TR, BR, BL)
+  plate_mm: 38.1              # 1.5 in acrylic square; must clear markers (inner edge 22 mm)
+  rectified_px: 768           # output crop of the 30 mm image square (25.6 px/mm)
+  calib_tile_ids: [240, 241, 242, 243, 244, 245, 246, 247, 248, 249]
+  frame_tile_ids_start: 200   # in-vivo ArUco frame stickers use k = 200..239
+  frame_window_mm: 20.0
+
+design:
+  products: [vehicle, chemical, mineral, tinted]   # vehicle = lotion with no UV filters (film control)
+  doses_mg_cm2: [1.0, 2.0]   # 1.0 ~ real-world upper bound (Petersen & Wulf 2014); 2.0 = SPF label-test dose
+  replicate_plates: 3        # independent plates per product x dose per capture day
+  bare_reps: 2               # bare passes per sheet (start + end) -> capture noise floor
+  clean_reps: 2              # clean-plate passes per sheet -> plate optics control
+  film_dry_min: 15           # wait after spreading before first capture (ISO 24443 practice)
+  primary_contrast: [mineral, 2.0]   # pre-registered primary test vs clean plate
+  extra_passes: []           # pilot config: [frosted] = positive control (tracing paper on a clean plate)
+
+model:
+  archs: [efficientnet_b0, resnet50]   # >= 2 architectures so findings are not one-model artefacts
+  img_size: 320
+  epochs: 12
+  batch_size: 48
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  film_aug_p: 0.5
+  target_sensitivity: 0.90   # operating threshold chosen on validation set (triage setting)
+  num_workers: 2
+
+monet:
+  enabled: false             # set true on a GPU machine (1.7 GB download, CC BY-NC-SA 4.0)
+  hf_id: suinleelab/monet
+  concepts: [blue-white veil, white structures, regression structures, pigment network,
+             irregular dots and globules, erythema, scale, blurry image, shiny surface]
+
+analysis:
+  alpha: 0.05
+  n_boot: 4000
+  noninferiority_auc_margin: 0.02

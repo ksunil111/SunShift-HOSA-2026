@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SunShift Research Package</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a team research plan for four HOSA students and their advisor: plain words, exact facts, nothing invented
+   IDEA a clinical study binder: teal cover band, ruled tables, a checklist that ticks off every HOSA rule
+   PICTURE cross-section: phone camera over a sunscreen layer over a printed melanoma, and the three warning signs (colour, border, pattern) we check
+   COLOUR white ground, ink #14161a, deep teal #0b5d63 leading, sun orange #d9621b for what we measure
+   TYPE Libre Caslon Text titles + Inter text and tables
+   LAYOUT teal title band with question and key facts, diagram, one row of section links, then the plan in poster order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e7eceb);--mute:light-dark(#4a5258,#a8b3b4);--teal:light-dark(#0b5d63,#5fc2c4);--tealbg:light-dark(#0b5d63,#0a3c40);--orange:light-dark(#b9500f,#f08a4b);--panel:light-dark(#f2f6f6,#152024);--rule:light-dark(#d6dddd,#2b3a3d);--warn:light-dark(#fff4e5,#2c2116);--ok:light-dark(#e8f5ef,#13261d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px);margin:0 0 14px}
+h2{font-size:clamp(26px,3vw,36px);margin:0 0 14px;color:var(--teal)}
+h3{font-size:21px;margin:26px 0 8px}
+p{margin:0 0 12px;max-width:74ch}
+a{color:var(--teal)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--tealbg);color:#fff}
+.top a{color:#fff}
+.top .grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px;align-items:end}
+.lede{font-size:18.5px;max-width:62ch;color:#e6f2f2}
+.kicker{font-size:15px;color:#bfe3e3;margin-bottom:10px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:14px}
+.fact{border-top:2px solid #7fd0d1;padding-top:8px}
+.fact b{display:block;font:700 clamp(26px,3vw,34px)/1.1 Inter,sans-serif;white-space:nowrap}
+.fact span{font-size:13.5px;color:#cfe8e8;display:block;line-height:1.35}
+.pic{background:var(--panel);padding:18px max(5vw,16px) 8px}
+.pic svg{width:100%;height:auto;display:block;max-width:1240px;margin:0 auto}
+.pic .cap{max-width:1240px;margin:6px auto 10px;font-size:14px;color:var(--mute)}
+nav.toc{position:relative;background:var(--bg);border-bottom:1px solid var(--rule);z-index:5}
+@media(min-width:900px){nav.toc{position:sticky;top:0}}
+nav.toc .scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+nav.toc a{flex:none;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:6px;color:var(--ink);background:var(--panel);min-height:40px;display:flex;align-items:center}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--teal);color:var(--bg);outline:none}
+section{border-bottom:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:860px){.two,.three,.top .grid{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px 18px}
+.box h3{margin-top:0}
+.warn{background:var(--warn);border-left:4px solid var(--orange);padding:12px 16px;border-radius:4px;margin:14px 0;max-width:90ch}
+.okb{background:var(--ok);border-left:4px solid var(--teal);padding:12px 16px;border-radius:4px;margin:14px 0;max-width:90ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 18px}
+th,td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;background:var(--panel)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.ck{color:var(--teal);font-weight:700;white-space:nowrap}
+ul,ol{margin:0 0 12px;padding-left:22px;max-width:80ch}
+li{margin:4px 0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;background:var(--panel);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.5;white-space:pre-wrap}
+.bars .row{display:grid;grid-template-columns:9em minmax(0,1fr) 9.5em;gap:10px;align-items:center;margin:6px 0;font-size:14.5px}
+.bars .track{background:var(--panel);height:22px;border-radius:3px;position:relative}
+.bars .fill{height:100%;background:var(--teal);border-radius:3px}
+.bars .fill.hi{background:var(--orange)}
+.bars .ci{position:absolute;top:-3px;height:28px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);opacity:.55}
+.bars .v{font-variant-numeric:tabular-nums;white-space:nowrap}
+.gantt .g{display:grid;grid-template-columns:12em minmax(0,1fr);gap:10px;align-items:center;margin:5px 0;font-size:14px}
+.gantt .t{position:relative;height:22px;background:var(--panel);border-radius:3px}
+.gantt .s{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--teal);color:#fff;font-size:12.5px;padding-left:6px;display:flex;align-items:center;overflow:hidden;white-space:nowrap}
+.gantt .s.o{background:var(--orange)}
+.poster{display:grid;grid-template-columns:13fr 20fr 13fr;gap:6px;border:2px solid var(--ink);padding:6px;aspect-ratio:48/36;font-size:12.5px;line-height:1.3}
+.poster div{border:1px solid var(--rule);background:var(--panel);padding:6px;border-radius:3px;overflow:hidden}
+.poster .t{grid-column:1/4;background:var(--tealbg);color:#fff}
+.poster .img{background:color-mix(in srgb,var(--orange) 16%,var(--panel))}
+.pill{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--rule);white-space:nowrap}
+.pill.v{border-color:var(--teal);color:var(--teal)}.pill.c{border-color:var(--orange);color:var(--orange)}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.qa dt{font-weight:600;margin-top:12px}.qa dd{margin:4px 0 0 0;max-width:86ch}
+.copy{font:inherit;font-size:14px;padding:8px 14px;min-height:44px;border-radius:6px;border:1px solid var(--teal);background:var(--bg);color:var(--teal);cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--orange)}
+svg text{font-family:Inter,sans-serif}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;white-space:normal}.stack td:empty{display:none}.bars .row{grid-template-columns:7em minmax(0,1fr) 7.5em;font-size:13px}.gantt .g{grid-template-columns:8em minmax(0,1fr);font-size:13px}.poster{font-size:9px;aspect-ratio:auto}}
+@media(prefers-reduced-motion:no-preference){.ray{stroke-dasharray:6 6;animation:flow 2.4s linear infinite}@keyframes flow{to{stroke-dashoffset:-24}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+ <div class="wrap grid">
+  <div>
+   <div class="kicker">HOSA Research Poster 2026-2027 · Teamwork event · 4-person team · Tampa Bay</div>
+   <h1>SunShift: does sunscreen hide the warning signs of melanoma?</h1>
+   <p class="lede">Doctors catch melanoma early by looking at a spot's <b>colour</b>, <b>border</b> and <b>pattern</b>. In Florida, many people arrive at a skin check or take a photo for their doctor with sunscreen on. We will measure how much four common types of sunscreen hide those warning signs, using 120 real melanoma and mole images, weighed sunscreen layers and fixed-camera photos. Then we train <b>ClearCheck</b>, a machine-learning model built from our own photos, that looks at a single skin-spot photo and warns when sunscreen is hiding the warning signs.</p>
+  </div>
+  <div class="facts">
+   <div class="fact"><b>10,530</b><span>estimated new melanomas in Florida in 2026, 2nd most of any state (ACS)</span></div>
+   <div class="fact"><b>+2.1%/yr</b><span>Hillsborough County melanoma rate trend, 2019-2023, rising (NCI)</span></div>
+   <div class="fact"><b>0</b><span>published studies found that test sunscreen and melanoma warning signs</span></div>
+   <div class="fact"><b>~1,440</b><span>photos our team will take, measure and train ClearCheck on</span></div>
+  </div>
+ </div>
+</header>
+
+<div class="pic" aria-label="Diagram of the experiment">
+<svg viewBox="0 0 1240 430" role="img" aria-labelledby="figt">
+ <title id="figt">The experiment: a phone camera photographs a printed melanoma through a sunscreen layer on a clear plastic square, and we check whether the colour, border and pattern of the spot are still visible.</title>
+ <defs>
+  <linearGradient id="phone" x1="0" x2="1"><stop offset="0" stop-color="#2b3238"/><stop offset="1" stop-color="#4b555e"/></linearGradient>
+  <radialGradient id="les" cx=".45" cy=".45" r=".6"><stop offset="0" stop-color="#3a2418"/><stop offset=".55" stop-color="#6b4027"/><stop offset="1" stop-color="#9a6a48"/></radialGradient>
+  <radialGradient id="skin" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#e7b996"/><stop offset="1" stop-color="#cf9a76"/></radialGradient>
+  <filter id="veil" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.2"/></filter>
+  <clipPath id="c1"><circle cx="0" cy="0" r="78"/></clipPath>
+  <g id="lesion"><circle r="78" fill="url(#skin)"/><path d="M-38,-30 C-10,-58 30,-46 44,-18 C60,10 40,44 6,50 C-22,56 -56,34 -52,4 C-50,-12 -46,-22 -38,-30Z" fill="url(#les)"/><path d="M-10,-20 C4,-28 20,-14 14,2 C8,14 -12,10 -14,-4Z" fill="#5d6f86" opacity=".75"/><circle cx="18" cy="22" r="7" fill="#e9e4de" opacity=".85"/><circle cx="-24" cy="10" r="4" fill="#1c120c"/><circle cx="-6" cy="30" r="3" fill="#1c120c"/></g>
+ </defs>
+ <rect x="40" y="20" width="560" height="390" rx="10" fill="var(--bg)" stroke="var(--rule)"/>
+ <text x="60" y="48" font-size="15" font-weight="600" fill="var(--ink)">What the camera looks through</text>
+ <rect x="230" y="62" width="180" height="40" rx="8" fill="url(#phone)"/><circle cx="320" cy="82" r="13" fill="#11161b" stroke="#8fa3b0" stroke-width="2"/>
+ <text x="422" y="87" font-size="14" fill="var(--ink)">phone, settings locked</text>
+ <rect x="150" y="66" width="62" height="10" rx="5" fill="#f6d27a"/>
+ <text x="72" y="76" font-size="13" fill="var(--mute)">ring light</text>
+ <line class="ray" x1="181" y1="78" x2="300" y2="300" stroke="#f0b429" stroke-width="3"/>
+ <line class="ray" x1="300" y1="300" x2="318" y2="104" stroke="var(--teal)" stroke-width="3"/>
+ <line class="ray" x1="250" y1="236" x2="336" y2="104" stroke="var(--orange)" stroke-width="3"/>
+ <rect x="100" y="228" width="440" height="16" fill="#f3f4f2" stroke="#b9c0c0"/>
+ <g fill="#ffffff" stroke="#9aa5a6" stroke-width=".8"><circle cx="130" cy="236" r="3"/><circle cx="168" cy="233" r="2.5"/><circle cx="205" cy="238" r="3"/><circle cx="248" cy="234" r="2.5"/><circle cx="290" cy="238" r="3"/><circle cx="332" cy="233" r="2.5"/><circle cx="372" cy="237" r="3"/><circle cx="414" cy="234" r="2.5"/><circle cx="456" cy="238" r="3"/><circle cx="500" cy="235" r="2.5"/></g>
+ <rect x="100" y="244" width="440" height="30" fill="color-mix(in srgb,#9fd8e0 35%,transparent)" stroke="#8fb7bd"/>
+ <rect x="100" y="286" width="440" height="22" fill="url(#skin)"/><rect x="230" y="286" width="150" height="22" fill="url(#les)"/>
+ <text x="60" y="340" font-size="13.5" fill="var(--ink)"><tspan font-weight="600">Sunscreen layer</tspan> weighed to a normal or thick amount, on clear plastic</text>
+ <text x="60" y="362" font-size="13.5" fill="var(--ink)"><tspan font-weight="600">Spot</tspan> a real melanoma or mole image, printed 30 mm wide</text>
+ <g font-size="13.5"><circle cx="66" cy="388" r="5" fill="var(--teal)"/><text x="76" y="393" fill="var(--ink)">light from the spot</text>
+ <circle cx="230" cy="388" r="5" fill="var(--orange)"/><text x="240" y="393" fill="var(--ink)">white glare from the sunscreen</text></g>
+ <rect x="630" y="20" width="570" height="390" rx="10" fill="var(--bg)" stroke="var(--rule)"/>
+ <text x="650" y="48" font-size="15" font-weight="600" fill="var(--ink)">Same spot, with and without sunscreen</text>
+ <g transform="translate(755,165)"><use href="#lesion"/><circle r="78" fill="none" stroke="#1d2328" stroke-width="5"/></g>
+ <g transform="translate(985,165)"><g clip-path="url(#c1)"><g filter="url(#veil)"><use href="#lesion"/></g><circle r="78" fill="#f7f7f5" opacity=".34"/></g><circle r="78" fill="none" stroke="#1d2328" stroke-width="5"/></g>
+ <text x="755" y="268" font-size="14" text-anchor="middle" fill="var(--ink)">bare skin</text>
+ <text x="985" y="268" font-size="14" text-anchor="middle" fill="var(--ink)">through sunscreen (drawing)</text>
+ <g font-size="14" fill="var(--ink)">
+  <rect x="650" y="292" width="530" height="96" rx="8" fill="var(--panel)" stroke="var(--rule)"/>
+  <text x="668" y="318" font-weight="700" fill="var(--orange)">We measure what gets hidden:</text>
+  <text x="668" y="343"><tspan font-weight="600">C</tspan> colour: how much the spot stands out from the skin</text>
+  <text x="668" y="363"><tspan font-weight="600">B</tspan> border: how sharp the spot's edge is</text>
+  <text x="668" y="383"><tspan font-weight="600">D</tspan> pattern: how visible the network, dots and patches are</text>
+ </g>
+</svg>
+<p class="cap">The right-hand pair is a drawing of the idea, not a result. No result on this page is real until the team collects it.</p>
+</div>
+
+<nav class="toc" aria-label="Sections"><div class="scroll">
+ <a href="#team">Team summary</a><a href="#hosa">HOSA checklist</a><a href="#question">Question</a><a href="#tampa">Why Tampa</a><a href="#known">What's known</a><a href="#method">Method</a><a href="#measure">What we measure</a><a href="#community">Community</a><a href="#budget">Materials</a><a href="#plan">30 days</a><a href="#poster">Poster</a><a href="#talk">Presentation</a><a href="#risks">Risks</a><a href="#refs">References</a><a href="#tech">For the tech lead</a>
+</div></nav>
+
+<main>
+<!-- ============================================================ TEAM SUMMARY -->
+<section id="team" class="band"><div class="wrap">
+ <h2>Team summary: where SunShift stands on December 3, 2026</h2>
+ <p style="font-size:18px">We will test whether sunscreen hides the three melanoma warning signs that doctors look for: <b>colour, border and pattern</b>. We photograph 120 printed melanoma and mole images through weighed layers of four lotions, at a normal and a thick amount, and measure how much each sign fades. Then we train <b>ClearCheck</b>, a model that spots a hidden-sign photo on its own. No one's skin is photographed. The only people involved are adults taking an anonymous survey.</p>
+ <div class="three">
+  <div class="box">
+   <h3>Done</h3>
+   <ul>
+    <li>Topic picked and kept simple: it is about skin cancer, with AI as the second aim</li>
+    <li>Every HOSA Research Poster rule checked (table below)</li>
+    <li>Literature search: no study found on sunscreen and melanoma warning signs</li>
+    <li>Full method, controls, statistics, budget, 30-day plan, poster layout and talk script written</li>
+    <li>Analysis program written and passed its self-test on fake data</li>
+   </ul>
+  </div>
+  <div class="box">
+   <h3>Not done yet</h3>
+   <ul>
+    <li><b>No real results exist.</b> Every number on the poster must come from our own photos</li>
+    <li>Advisor and school sign-off, including the survey</li>
+    <li>Materials not bought (about $130-$220)</li>
+    <li>Three sources still to confirm: StatPearls wording, the 2026 white-cast trial, the Petersen &amp; Wulf amounts</li>
+    <li>Florida HOSA state (SLC) deadline not confirmed</li>
+   </ul>
+  </div>
+  <div class="box">
+   <h3>Decide this week</h3>
+   <ol>
+    <li>Who takes each role (A, B, C, D below)</li>
+    <li>The start date for Day 1 of the 30-day plan</li>
+    <li>How we split the materials cost, or what we borrow from school</li>
+    <li>Ask the advisor for the SLC date and the survey rules</li>
+   </ol>
+  </div>
+ </div>
+ <h3>Who does what</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Role</th><th>Owns</th><th>First job (Day 1)</th><th>Speaks in the talk</th></tr></thead><tbody>
+  <tr><td>A · Photo lead</td><td>Camera stand, light, every photo, re-shoots</td><td>Order the stand and ring light</td><td>Elevator pitch; Aim 1 results</td></tr>
+  <tr><td>B · Sunscreen lab lead</td><td>Weighing and spreading the sunscreen squares, lab log</td><td>Order scale, plastic squares, the 4 lotions</td><td>Method</td></tr>
+  <tr><td>C · Data and ML lead</td><td>Program, image prints, statistics, ClearCheck</td><td>Set up the program and run its self-test</td><td>ClearCheck (Aim 2)</td></tr>
+  <tr><td>D · Health and community lead</td><td>Survey, store count, community talk, references</td><td>Repeat the literature search; get advisor and school OK</td><td>Tampa numbers; conclusions</td></tr>
+ </tbody></table></div>
+ <div class="two" style="margin-top:8px">
+  <div>
+   <h3>Key dates</h3>
+   <ul>
+    <li><b>May 15, 2027, midnight EST:</b> poster PDF upload for ILC. We aim to upload a week early</li>
+    <li><b>Florida HOSA SLC:</b> date to confirm with the advisor</li>
+    <li><b>Days 5-6:</b> test run with one sheet, then go or no-go. If it fails, we switch to the backup, ShadeUV</li>
+   </ul>
+   <h3>Three team rules</h3>
+   <ul>
+    <li>Never write a number we did not measure.</li>
+    <li>Never tell anyone to stop wearing sunscreen. It prevents skin cancer.</li>
+    <li>Say "in our photo test", never "in patients".</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Message for the group chat</h3>
+   <pre id="teammsg">SunShift update (Dec 3)
+Project: does sunscreen hide melanoma warning signs (colour, border, pattern)? We photograph 120 printed melanoma/mole images through 4 lotions at 2 amounts, measure the change, then train ClearCheck to flag hidden-sign photos. No human skin photos; only an anonymous adult survey.
+Done: HOSA rules checked, lit search (no prior study found), full plan, program written and self-tested on fake data.
+Not done: no real results yet, advisor/school OK, buy materials (~$130-220), confirm 3 sources and the state (SLC) deadline.
+This week: pick roles A photo / B sunscreen lab / C data+ML / D health+community, set Day 1, split costs.
+Deadline: ILC poster PDF due May 15, 2027.
+Full plan: see the SunShift page.</pre>
+   <button class="copy" type="button" data-copy="teammsg">Copy message</button>
+  </div>
+ </div>
+</div></section>
+
+<!-- ============================================================ HOSA -->
+<section id="hosa" class="band"><div class="wrap">
+ <h2>Every HOSA Research Poster rule, and how SunShift meets it</h2>
+ <p>Source: HOSA Research Poster ILC Guidelines, September 2026 (read in full). Florida HOSA's state conference (SLC) may have its own dates; confirm them with your advisor.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>HOSA rule</th><th>How SunShift meets it</th><th>Status</th></tr></thead><tbody>
+  <tr><td>Teamwork event, 2-4 members</td><td>4 members with equal jobs (see 30-day plan)</td><td class="ck">Meets</td></tr>
+  <tr><td>Research done between July 1, 2026 and May 15, 2027</td><td>All photos and the survey happen in the 30-day window, within those dates</td><td class="ck">Meets</td></tr>
+  <tr><td>Team must do its own research, not summarise others'</td><td>We create all the data ourselves: about 1,440 photos, plus a survey and a store shelf count</td><td class="ck">Meets</td></tr>
+  <tr><td>Health-related question tied to the local community</td><td>Melanoma detection in Tampa Bay, where the rate is rising and sunscreen is used daily</td><td class="ck">Meets</td></tr>
+  <tr><td>Informed consent from any participants; IRB not required</td><td>The only human part is an anonymous adult survey with a consent statement. No one's skin is photographed</td><td class="ck">Meets</td></tr>
+  <tr><td>Poster: 48" x 36" landscape, designed digitally</td><td>Layout planned below at that size</td><td class="ck">Planned</td></tr>
+  <tr><td>8 parts: Title, Abstract, Methods, Results, Conclusions, References, Acknowledgements, Images</td><td>Each one planned in the Poster section, with word counts</td><td class="ck">Planned</td></tr>
+  <tr><td>Word limits: Title 100 max · Abstract 250 · Methods 200 · Results 200 · Conclusions 200 · References 100 (suggested)</td><td>Templates written to fit</td><td class="ck">Planned</td></tr>
+  <tr><td>Title must show names, division, chapter #, school, chartered association</td><td>In the title band template</td><td class="ck">Planned</td></tr>
+  <tr><td>2-5 images (tables and logos count as images)</td><td>Exactly 5 planned; no logos</td><td class="ck">Planned</td></tr>
+  <tr><td>Round One: poster uploaded as ONE PDF by May 15, midnight EST</td><td>Export one PDF; upload a week early</td><td class="ck">To do</td></tr>
+  <tr><td>Round Two: 5-minute talk, elevator pitch first, every member takes part; time card at 1 minute left; notecards allowed</td><td>Script gives all 4 members a speaking part</td><td class="ck">Planned</td></tr>
+  <tr><td>Display time at ILC is required (missing it costs 15 points)</td><td>Put it on the team calendar; bring 4 push pins</td><td class="ck">To do</td></tr>
+ </tbody></table></div>
+ <div class="two">
+  <div>
+   <h3>Where the 165 points come from</h3>
+   <div class="bars" id="rubric"></div>
+  </div>
+  <div>
+   <h3>Three details most teams miss</h3>
+   <ol>
+    <li>The Methods score checks five things: <b>target population, data collection, analysis, how data was shared, and errors and biases</b>. Label all five on the poster.</li>
+    <li>Images must be <b>2 to 5 in total</b>. A table or logo counts. 0-1 or 6+ images scores zero for that item.</li>
+    <li>In Round Two, 45 of the 70 points are content: the elevator pitch, presenting the research, and connecting it to the poster. Don't read the poster aloud; add something it doesn't say.</li>
+   </ol>
+  </div>
+ </div>
+</div></section>
+
+<!-- ============================================================ QUESTION -->
+<section id="question" class="band"><div class="wrap">
+ <h2>Our question and what we expect</h2>
+ <div class="two">
+  <div>
+   <p style="font-size:19px"><b>Research question:</b> Do common sunscreens (chemical, mineral and tinted mineral), at a normal and a thick amount, hide the visual warning signs of melanoma (colour, border and pattern) in close-up skin photos?</p>
+   <p><b>Hypothesis:</b> Mineral and tinted sunscreens will hide the warning signs more than chemical sunscreen, and the thick amount will hide them more than the normal amount. A white or tinted film should lower colour contrast and soften the border.</p>
+   <p><b>Null hypothesis:</b> Sunscreen changes the warning signs no more than an empty clear plastic square does.</p>
+   <p><b>Main test (decided before we collect data):</b> colour contrast through thick mineral sunscreen, compared with the empty plastic square. Tested across the 10 sheets, because the spots on one sheet share squares.</p>
+   <p style="font-size:19px;margin-top:18px"><b>Aim 2 question:</b> Can a machine-learning model, trained on our photos, tell from one photo that sunscreen is hiding a spot's warning signs?</p>
+   <p><b>Aim 2 hypothesis:</b> ClearCheck will find these photos much better than chance (AUROC above 0.80) on spots it has never seen.</p>
+  </div>
+  <div class="box">
+   <h3>The parts of the experiment</h3>
+   <table class="stack"><thead><tr><th>Part</th><th>In SunShift</th></tr></thead><tbody>
+    <tr><td>What we change</td><td>Sunscreen type (4) and amount (normal 1 mg per cm², thick 2 mg per cm²)</td></tr>
+    <tr><td>What we measure</td><td>Aim 1: colour contrast, border sharpness and pattern detail of each spot. Aim 2: how well ClearCheck catches the photos where signs are hidden. Extra: a melanoma-detection model's score</td></tr>
+    <tr><td>Kept the same</td><td>Phone, camera settings, light, distance, printouts, plastic squares, drying time</td></tr>
+    <tr><td>Controls</td><td>Bare photo twice (normal photo-to-photo noise); empty plastic square (the plastic itself); plain lotion with no sunscreen ingredients (the lotion itself)</td></tr>
+    <tr><td>Positive control</td><td>Tracing paper on the square, which should clearly hide the signs. It proves our method can detect a change</td></tr>
+   </tbody></table>
+  </div>
+ </div>
+</div></section>
+
+<!-- ============================================================ TAMPA -->
+<section id="tampa" class="band"><div class="wrap">
+ <h2>Why this matters in Tampa Bay</h2>
+ <div class="two">
+  <div>
+   <h3>Melanoma rate per 100,000 people, 2019-2023</h3>
+   <p style="font-size:14px;color:var(--mute)">Age-adjusted, with 95% confidence interval. Source: NCI and CDC State Cancer Profiles. County numbers, not city numbers.</p>
+   <div class="bars" id="county"></div>
+  </div>
+  <div>
+   <ul>
+    <li><b>Florida</b> expects about <b>10,530</b> new melanomas in 2026, the second most of any state after California (American Cancer Society estimate).</li>
+    <li><b>Hillsborough County</b> has about 455 new melanomas a year. Its rate is <b>26.7 per 100,000</b>, above the US rate of 23.8, and it is <b>rising about 2.1% a year</b>.</li>
+    <li>Neighbouring counties are higher still: Sarasota 37.7, Manatee 37.5 and Pasco 33.9.</li>
+    <li>Tampa's UV index reaches <b>11 ("extreme")</b> on summer days (NOAA forecast, August 2026), so daily sunscreen is the standard advice.</li>
+    <li>Melanoma caught early is far easier to treat, and early detection depends on <b>seeing</b> the warning signs.</li>
+   </ul>
+   <div class="warn"><b>The local gap:</b> no source we found reports how many Tampa Bay residents wear sunscreen to skin checks, which types they use, or whether they remove it before photographing a spot for their doctor. Our survey and store count (Community section) collect that local data.</div>
+  </div>
+ </div>
+</div></section>
+
+<!-- ============================================================ KNOWN -->
+<section id="known" class="band"><div class="wrap">
+ <h2>What is already known, and what is new</h2>
+ <div class="two">
+  <div>
+   <ul>
+    <li><b>Doctors judge spots by how they look.</b> The ABCD rule of dermoscopy scores Asymmetry, Border, Colours and Different structures (Stolz et al., 1994). The ABCDE checklist adds Evolving (Abbasi et al., 2004).</li>
+    <li><b>Products on the skin can change what doctors see.</b> After self-tanner use, two dermatologists called facial spots "unclear" much more often: 42% vs 12%, and 69% vs 19% (Gyllencreutz et al., 2013, 7 patients).</li>
+    <li><b>Doctors are told to clean the skin first.</b> Dermoscopy guides list sunscreen and make-up as artefacts and advise wiping them off (StatPearls). We must confirm this exact wording.</li>
+    <li><b>People use less sunscreen than the label test.</b> SPF is tested at 2 mg per cm², but people apply roughly 0.4 to 1.0 mg per cm² (Petersen &amp; Wulf, 2014). That is why we test both amounts.</li>
+    <li><b>Mineral sunscreens leave a white cast,</b> which is more visible on darker skin (2025-2026 studies; check before citing).</li>
+    <li><b>Computer tools are also fooled by marks on the skin.</b> Surgical-pen marks made a melanoma-detection computer model call many harmless moles suspicious (Winkler et al., 2019).</li>
+   </ul>
+  </div>
+  <div>
+   <div class="okb"><b>What is new:</b> we searched PubMed, Europe PMC and arXiv on December 2, 2026 and found no study that measures how sunscreen changes melanoma warning signs. The closest study tested self-tanner with two human doctors. We test sunscreen, measure the warning signs directly, control the amount exactly, and compare against normal photo noise. Then we build a machine-learning check for it, which we also did not find.</div>
+   <h3>Our search log (repeat it on Day 1 and save screenshots)</h3>
+   <div class="scroll"><table><thead><tr><th>Database</th><th>Search words</th><th class="n">Results</th><th>On topic</th></tr></thead><tbody>
+    <tr><td>PubMed</td><td>sunscreen AND dermoscopy</td><td class="n">47</td><td>0 test sunscreen's effect on warning signs (all 47 titles checked)</td></tr>
+    <tr><td>PubMed</td><td>sunscreen + (AI or machine learning) + melanoma, dermoscopy or skin lesion</td><td class="n">6</td><td>0</td></tr>
+    <tr><td>PubMed</td><td>(zinc oxide OR titanium dioxide) AND dermoscopy</td><td class="n">2</td><td>0</td></tr>
+    <tr><td>Europe PMC</td><td>sunscreen + AI + melanoma terms, in abstracts</td><td class="n">2</td><td>0</td></tr>
+    <tr><td>arXiv</td><td>sunscreen + melanoma, dermoscopy, lesion or classifier</td><td class="n">0</td><td>-</td></tr>
+   </tbody></table></div>
+   <p>A ClearCheck-specific search also found nothing on sunscreen. PubMed (sunscreen + image quality or detection + dermoscopy, melanoma or skin lesion + machine learning) returned 1 result, a general screening review. Related work checks skin photos for blur and lighting only.</p>
+   <p><b>How to say it on the poster:</b> "To our knowledge, this is the first study to measure how sunscreen changes melanoma warning signs, and the first machine-learning check for it." Never say "world's first": not finding a study is not proof none exists.</p>
+  </div>
+ </div>
+</div></section>
+
+<!-- ============================================================ METHOD -->
+<section id="method" class="band"><div class="wrap">
+ <h2>Method, step by step</h2>
+ <div class="two">
+  <div>
+   <ol>
+    <li><b>Pick the spots.</b> Choose 60 melanomas and 60 harmless moles from the ISIC public archive. Each image comes with the diagnosis recorded by the archive's dermatology centres (by biopsy, follow-up or expert agreement). Include a range of skin tones.</li>
+    <li><b>Print them.</b> Print each spot exactly 30 mm wide, with small corner markers (like QR codes). The markers let the computer line up every photo perfectly. Tiles are labelled only by number, so the photographer doesn't know which spots are melanoma.</li>
+    <li><b>Make sunscreen squares.</b> On a milligram scale, weigh sunscreen onto 1.5-inch clear plastic squares:
+     <ul>
+      <li>normal amount: 14.5 mg</li>
+      <li>thick amount: 29 mg</li>
+     </ul>
+     Spread evenly and let dry for 15 minutes. Products: plain lotion (control), chemical sunscreen, mineral (zinc oxide) sunscreen and tinted mineral sunscreen. Make 3 squares of each, fresh each day.</li>
+    <li><b>Take the photos.</b> Use a phone on a stand with a ring light, settings locked. Photograph each printed spot:
+     <ul>
+      <li>bare</li>
+      <li>through an empty square</li>
+      <li>through each of the 8 sunscreen squares</li>
+      <li>through the empty square again, then bare again</li>
+     </ul>
+     The order of sunscreens is randomised. A label card in each photo records which square was used. About 1,440 photos in total.</li>
+    <li><b>Measure.</b> Our program lines up each photo, finds the spot's outline on the bare photo, and measures colour contrast, border sharpness and pattern detail on every photo (see next section).</li>
+    <li><b>Compare.</b> For each spot, compare each sunscreen photo with its own bare photo. Check whether the change is bigger than the change between two bare photos.</li>
+    <li><b>Train ClearCheck.</b> Label each photo "signs hidden" or "signs visible" using the Step 6 measurements. Teach a model to recognise hidden-sign photos from the photo alone. Test it only on spots it never trained on (5-fold cross-validation, grouped by spot).</li>
+   </ol>
+  </div>
+  <div>
+   <h3>The five Methods items HOSA scores</h3>
+   <table class="stack"><thead><tr><th>Item</th><th>SunShift</th></tr></thead><tbody>
+    <tr><td>1. Target population</td><td>Tampa Bay residents who wear sunscreen and need skin checks. Study material: 120 expert-diagnosed melanoma and mole images</td></tr>
+    <tr><td>2. Data collection</td><td>Fixed-camera photos through weighed sunscreen layers; anonymous adult survey; store shelf count</td></tr>
+    <tr><td>3. Analysis</td><td>Change from bare photo for each spot, compared with the empty square and with normal photo noise; paired statistics; ClearCheck accuracy on unseen spots</td></tr>
+    <tr><td>4. How data was shared</td><td>Photos and code posted online; results presented to our school, the survey venue and a community group</td></tr>
+    <tr><td>5. Errors and biases</td><td>Printed images are not real skin; only 4 products; most archive images are light skin; tests one clinic-style close-up photo, not a full in-person exam</td></tr>
+   </tbody></table>
+   <h3>Test run first (Days 5-6)</h3>
+   <p>Photograph one sheet of 12 spots with every condition, plus the tracing-paper positive control. Continue only if:</p>
+   <ul>
+    <li>at least 95% of photos are read automatically</li>
+    <li>two bare photos give nearly the same measurements</li>
+    <li>tracing paper clearly lowers all three warning signs</li>
+    <li>sunscreen weights are within 10% of target</li>
+   </ul>
+   <p>If not, fix the setup for one day, or switch to the backup project.</p>
+  </div>
+ </div>
+</div></section>
+
+<!-- ============================================================ MEASURE -->
+<section id="measure" class="band"><div class="wrap">
+ <h2>What we measure</h2>
+ <div class="three">
+  <div class="box"><h3>C · Colour contrast</h3><p>How different the spot's colour is from the surrounding skin. It is measured as a standard colour-difference number (ΔE, CIE L*a*b*). A white sunscreen film should lower it.</p></div>
+  <div class="box"><h3>B · Border sharpness</h3><p>How quickly brightness changes across the spot's edge. A sharp, irregular border is a warning sign, and a hazy film could blur it.</p></div>
+  <div class="box"><h3>D · Pattern detail</h3><p>How visible the fine details inside the spot are: the pigment network, dots and blue-white or white patches. These are key melanoma clues in dermoscopy.</p></div>
+ </div>
+ <p style="margin-top:16px"><b>Result for each photo:</b> the % change from the same spot photographed bare. <b>Normal photo noise:</b> how much two bare photos of the same spot differ. A sunscreen only "hides" a sign if its change is clearly bigger than that noise.</p>
+ <div class="box" style="margin-top:12px">
+  <h3>Aim 2 · ClearCheck: machine learning that flags "clean the skin and retake"</h3>
+  <p>A doctor or telehealth service can't tell from a photo alone whether sunscreen is hiding something. ClearCheck learns this from our ~1,400 labelled photos.</p>
+  <ul>
+   <li><b>Input:</b> one skin-spot photo, with no "before" photo needed.</li>
+   <li><b>Label (from Aim 1):</b> "hidden" if the spot's colour contrast dropped more than normal photo noise.</li>
+   <li><b>What it looks at:</b> 16 photo clues, such as brightness spread, white cast, colourfulness, sharpness and fine detail. A second version adds features from a pretrained image network (transfer learning).</li>
+   <li><b>Models:</b> logistic regression and random forest. Each is tested only on spots it never saw.</li>
+   <li><b>Results we report:</b> AUROC with a 95% CI, detection rate, false-alarm rate, and the clues it relies on most.</li>
+  </ul>
+  <p><b>What is new:</b> AI that checks skin-photo quality already exists for blur, lighting and framing (Jalaboi et al., 2023; Jeong et al., 2024). We found no tool that checks for sunscreen.</p>
+ </div>
+ <div class="box" style="margin-top:12px">
+  <h3>Extra measure: a melanoma-detection computer model</h3>
+  <p>Doctors are starting to use computer tools that score how likely a spot is to be melanoma. We train our own model on about 13,000 of the 17,397 melanoma and mole images in the public ISIC 2019 archive (the rest are held back for checking and for our 120 printed spots), using two standard designs (EfficientNet-B0 and ResNet-50). We then check:</p>
+  <ul>
+   <li>whether its melanoma score changes through sunscreen</li>
+   <li>whether real melanomas drop below its "check this spot" line</li>
+  </ul>
+  <p><b>Optional extension (if time):</b> retrain this model with simulated sunscreen layers and test whether that makes it more reliable.</p>
+ </div>
+ <h3>Statistics (in plain words)</h3>
+ <table class="stack"><thead><tr><th>Test</th><th>What it tells us</th></tr></thead><tbody>
+  <tr><td>Repeatability coefficient (two bare photos)</td><td>How much measurements move with no sunscreen at all: our "noise line"</td></tr>
+  <tr><td>Wilcoxon signed-rank test on sheet averages</td><td>Whether a sunscreen changes the signs more than the empty plastic square does. The 12 spots on one sheet share the same sunscreen squares, so we average each sheet first and test across the 10 sheets</td></tr>
+  <tr><td>95% confidence intervals (bootstrap)</td><td>The likely range of the true average change</td></tr>
+  <tr><td>Holm correction</td><td>Keeps us from finding false effects when we run many tests</td></tr>
+  <tr><td>Equivalence test (TOST)</td><td>Whether the plain lotion is truly "no different" from the empty square</td></tr>
+  <tr><td>Power check (simulation)</td><td>With 120 spots on 10 sheets, the test has about a 64% chance of detecting a 5% drop in colour contrast and close to 100% for a 10% drop, under assumed noise levels. Re-run after the test run with real noise</td></tr>
+  <tr><td>Melanomas only</td><td>Whether the signs are hidden on the spots that matter most</td></tr>
+  <tr><td>AUROC (area under the ROC curve)</td><td>How well ClearCheck separates hidden from visible photos: 0.5 is guessing, 1.0 is perfect</td></tr>
+ </tbody></table>
+</div></section>
+
+<!-- ============================================================ COMMUNITY -->
+<section id="community" class="band"><div class="wrap">
+ <h2>Community part: local data and sharing what we find</h2>
+ <div class="three">
+  <div class="box"><h3>1. Store shelf count</h3><p>Visit 5 or more stores in different Hillsborough ZIP codes. Count the sunscreens on sale by type (chemical, mineral, tinted mineral, mixed) and note prices. This shows which products Tampa residents can actually buy. No people involved.</p></div>
+  <div class="box"><h3>2. Anonymous survey</h3><p>Adults 18+ only, about 2 minutes, no names or medical history. We ask:</p><ul><li>How often do you wear sunscreen, and which type?</li><li>Have you ever photographed a spot for a doctor?</li><li>Did you remove sunscreen first?</li></ul><p>Target: 80 to 150 responses.</p></div>
+  <div class="box"><h3>3. "Clean skin, clear check" talk</h3><p>After the results, give a 10-minute talk and a one-page handout in English and Spanish, at school, the HOSA chapter or a library. The message depends on what we find. It always includes the ABCDE warning signs and "see a doctor about any changing spot".</p></div>
+ </div>
+ <p style="margin-top:14px"><b>Consent:</b> the survey opens with a statement of who we are, that it is voluntary and anonymous, and that answering means agreeing. Check your school's rules for surveys before you start. <b>Data sharing:</b> post the photos (CC BY-NC licence, like the source archive) and code online, and share a summary with the school, the survey venue and the groups we contact.</p>
+</div></section>
+
+<!-- ============================================================ BUDGET -->
+<section id="budget" class="band"><div class="wrap">
+ <h2>Materials: about $130 to $220</h2>
+ <p style="font-size:14px;color:var(--mute)">Approximate US prices, December 2026. Check when buying.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Item</th><th class="n">Qty</th><th>Used for</th><th class="n">About $</th><th>Cheaper option</th></tr></thead><tbody>
+  <tr><td>Clear acrylic squares, 1.5 in</td><td class="n">150</td><td>Sunscreen layers (one use each)</td><td class="n">35-50</td><td>Cut one acrylic sheet</td></tr>
+  <tr><td>Milligram scale (0.001 g) with test weight</td><td class="n">1</td><td>Weighing sunscreen</td><td class="n">25-35</td><td>Borrow the school chemistry balance</td></tr>
+  <tr><td>Chemical SPF 50 lotion</td><td class="n">1</td><td>Test product</td><td class="n">10-15</td><td>Store brand</td></tr>
+  <tr><td>Mineral zinc oxide sunscreen, untinted</td><td class="n">1</td><td>Test product</td><td class="n">12-18</td><td>Store brand</td></tr>
+  <tr><td>Tinted mineral sunscreen</td><td class="n">1</td><td>Test product</td><td class="n">15-25</td><td>Tinted SPF moisturiser</td></tr>
+  <tr><td>Plain fragrance-free lotion (no SPF)</td><td class="n">1</td><td>Control</td><td class="n">8-12</td><td>Any plain moisturiser</td></tr>
+  <tr><td>Matte photo paper</td><td class="n">1 pack</td><td>Printing spots</td><td class="n">12-18</td><td>School colour printer</td></tr>
+  <tr><td>Phone stand and ring light</td><td class="n">1 each</td><td>Same photo every time</td><td class="n">30-50</td><td>Books, clamp and a desk lamp</td></tr>
+  <tr><td>Grey card, ruler, gloves, finger cots, tracing paper, labels</td><td class="n">-</td><td>Setup and handling</td><td class="n">15-25</td><td>-</td></tr>
+  <tr><td>Computer for analysis</td><td class="n">-</td><td>Running the program</td><td class="n">0</td><td>Google Colab (free)</td></tr>
+ </tbody></table></div>
+ <p>Printing the 48" x 36" poster usually costs about $25-60 extra.</p>
+</div></section>
+
+<!-- ============================================================ PLAN -->
+<section id="plan" class="band"><div class="wrap">
+ <h2>The 30-day plan</h2>
+ <div class="gantt" id="gantt"></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Days</th><th>A: photo lead</th><th>B: sunscreen lab lead</th><th>C: data and ML lead</th><th>D: health and community lead</th></tr></thead><tbody>
+  <tr><td>1</td><td>Order camera stand and light</td><td>Order scale, squares, sunscreens</td><td>Set up the program, run its self-test</td><td>Repeat the literature search; get advisor and school OK</td></tr>
+  <tr><td>2-4</td><td>Build the photo stand; lock camera settings</td><td>Practise weighing and spreading (within 10%)</td><td>Download images, choose the 120 spots, print them</td><td>Write the survey; start the store count</td></tr>
+  <tr><td>5-6</td><td colspan="4">Test run with one sheet. Check the results. Decide go or no-go, then lock the plan</td></tr>
+  <tr><td>7-11</td><td>Shoots the photos</td><td>Makes fresh squares each day; weighs and logs</td><td>Processes each day's photos the same night</td><td>Keeps the photo plan and logs; runs the survey</td></tr>
+  <tr><td>12-14</td><td>Re-shoots</td><td>Spare squares; positive controls</td><td>Quality check of all photos</td><td>Finish survey and store count</td></tr>
+  <tr><td>15-20</td><td>Example photos for the poster</td><td>Aim 1 graphs with C</td><td>Aim 1 statistics; train and test ClearCheck</td><td>Survey results; what it means for Tampa</td></tr>
+  <tr><td>21-23</td><td>Handout pictures</td><td>Post data online</td><td>Post code online</td><td>Community talk and handout</td></tr>
+  <tr><td>24-28</td><td colspan="4">Write and design the poster: each lead writes their section; teacher review</td></tr>
+  <tr><td>29-30</td><td colspan="4">Check every number against the program output; rehearse the talk 10 times; practise judge questions</td></tr>
+ </tbody></table></div>
+</div></section>
+
+<!-- ============================================================ POSTER -->
+<section id="poster" class="band"><div class="wrap">
+ <h2>Poster plan (48" x 36", landscape)</h2>
+ <div class="two">
+  <div>
+   <div class="poster" aria-label="Poster layout sketch">
+    <div class="t"><b>Title band:</b> title, names, HOSA division, chapter #, school, chartered association (100 words max)</div>
+    <div><b>Abstract</b> (≤250 words)<br><br><b>Why it matters in Tampa Bay</b></div>
+    <div class="img"><b>Image 1:</b> photo setup with labels<br><b>Methods</b> (≤200 words, 5 items labelled)</div>
+    <div><b>Results</b> (≤200 words)</div>
+    <div><b>Question and hypothesis</b></div>
+    <div class="img"><b>Image 2 (largest):</b> % change in colour, border and pattern for each sunscreen, with the noise band; melanomas marked</div>
+    <div class="img"><b>Image 3:</b> one melanoma bare vs through each sunscreen</div>
+    <div class="img"><b>Image 4:</b> ClearCheck: how well it catches hidden-sign photos (ROC curve) and the clues it uses</div>
+    <div><b>Conclusions</b> (≤200 words) and limitations</div>
+    <div class="img"><b>Image 5:</b> survey and store-count chart<br><b>Community impact</b></div>
+    <div style="grid-column:1/4"><b>References</b> (about 6, APA) · <b>Acknowledgements</b></div>
+   </div>
+   <p style="font-size:14px;color:var(--mute)">Font sizes (HOSA tips): title at least 65 pt, headings at least 48 pt, body at least 24 pt (36-42 pt is best), captions at least 18 pt italic. It must be readable from 3 feet.</p>
+  </div>
+  <div>
+   <h3>Abstract template (fill in only real numbers)</h3>
+   <pre id="abs">Purpose: Florida has the second-highest number of melanoma cases
+in the US, and doctors find melanoma early by its colour, border and
+pattern. Many Floridians wear sunscreen daily. We tested whether
+sunscreen hides these warning signs. Methods: 120 expert-diagnosed
+skin-spot images (60 melanoma, 60 moles) were printed and
+photographed [N] times through weighed layers of plain lotion,
+chemical, mineral and tinted mineral sunscreen at a normal and a thick
+amount. We measured each spot's colour contrast, border sharpness and
+pattern detail and compared them with the same spot photographed bare.
+Results: Thick mineral sunscreen changed colour contrast by [x]%
+(95% CI [a] to [b]) compared with [y]% for clear plastic alone
+(p = [p]). [Border / pattern result]. [Melanoma-only result].
+ClearCheck, our machine-learning model, detected photos with hidden
+signs with AUROC [x] (95% CI [a] to [b]) on spots it had never seen.
+Conclusions: [one-sentence answer]. In our Tampa survey, [z]% of adults
+[sunscreen habit]. [Practical advice, e.g. clean skin before a skin
+check or photo].</pre>
+   <button class="copy" type="button" data-copy="abs">Copy abstract template</button>
+   <h3>Language rules</h3>
+   <ul><li>Say "harder to see" or "hidden", never "misdiagnosed".</li><li>Say "in our photo test", never "in patients".</li><li>Never tell anyone to stop wearing sunscreen. Sunscreen prevents skin cancer.</li></ul>
+  </div>
+ </div>
+</div></section>
+
+<!-- ============================================================ TALK -->
+<section id="talk" class="band"><div class="wrap">
+ <h2>The 5-minute presentation</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Time</th><th>Who</th><th>What to say</th><th>Point at</th></tr></thead><tbody>
+  <tr><td>0:00-0:40</td><td>A</td><td>Elevator pitch. Hold up a plastic square with mineral sunscreen: "Florida is second in the nation for melanoma, and doctors catch it by its colour, border and pattern. Most of us wear this every day. We tested whether it hides those warning signs, and built an AI check that catches it."</td><td>Title</td></tr>
+  <tr><td>0:40-1:20</td><td>D</td><td>Tampa Bay numbers: Hillsborough rate rising; what our survey and store count found</td><td>Tampa section, Image 5</td></tr>
+  <tr><td>1:20-2:20</td><td>B</td><td>Method: printed spots, weighed sunscreen, fixed camera, controls, blinding</td><td>Image 1, Image 3</td></tr>
+  <tr><td>2:20-3:20</td><td>A</td><td>Aim 1 results: noise line first, then each sunscreen, then melanomas</td><td>Image 2</td></tr>
+  <tr><td>3:20-4:10</td><td>C</td><td>Aim 2: how ClearCheck learned from our photos and how well it catches hidden signs</td><td>Image 4</td></tr>
+  <tr><td>4:10-5:00</td><td>D</td><td>What it means for Tampa skin checks, what we shared, one-sentence limits, next step, thank you</td><td>Conclusions</td></tr>
+ </tbody></table></div>
+ <p>The 1-minute card shows at 4:00, while C is finishing ClearCheck. D then has the last minute. Each member should be able to give every part.</p>
+ <h3>Judge questions and honest answers</h3>
+ <dl class="qa">
+  <dt>Printed pictures aren't real skin. Why trust this?</dt><dd>Each spot is compared with itself, so printing effects cancel out. We measured normal photo noise, and a positive control proved the method detects a real change. We describe our results as a photo test, not a patient study.</dd>
+  <dt>Hasn't someone studied this already?</dt><dd>The closest study showed self-tanner made doctors unsure about spots (Gyllencreutz et al., 2013). We found no study on sunscreen; our search log is in our binder.</dd>
+  <dt>How do you know it's the sunscreen and not the plastic or the lotion?</dt><dd>The empty plastic square and plain lotion with no sunscreen ingredients are our controls.</dd>
+  <dt>How big a change counts?</dt><dd>Only a change bigger than the difference between two bare photos of the same spot. That's our noise line.</dd>
+  <dt>Did you throw out blurry photos?</dt><dd>Never because the spot looked blurry, since that could be the sunscreen's effect. Our focus check uses the printed markers outside the sunscreen.</dd>
+  <dt>Why these products and amounts?</dt><dd>They are the main types in our Tampa store count. The two amounts are what people really use and what SPF labels are tested at.</dd>
+  <dt>Why add machine learning?</dt><dd>A doctor looking at a photo can't see a "before" photo. ClearCheck judges one photo alone and says "clean the skin and retake", so a hidden melanoma sign isn't missed. We tested it only on spots it never trained on.</dd>
+  <dt>Isn't ClearCheck just learning your plastic squares?</dt><dd>The empty plastic square counts as "no sunscreen", so the plastic alone can't make a photo look "hidden". Its next test is real skin photos.</dd>
+  <dt>Are you telling people to skip sunscreen?</dt><dd>No. Sunscreen prevents skin cancer. The question is only whether to clean it off before a skin check or a spot photo.</dd>
+  <dt>What about darker skin?</dt><dd>The archive is mostly light skin, a known limit (Daneshjou et al., 2022). We chose a range of skin tones and report it. A future study needs more.</dd>
+  <dt>What would you do next?</dt><dd>Test real skin with a dermatologist, across skin tones and more products.</dd>
+ </dl>
+</div></section>
+
+<!-- ============================================================ RISKS -->
+<section id="risks" class="band"><div class="wrap">
+ <h2>Risks, limits and the backup plan</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Risk</th><th>What we do about it</th></tr></thead><tbody>
+  <tr><td>Printer shrinks the image</td><td>Print at 100%; measure the 30 mm square with a ruler</td></tr>
+  <tr><td>Phone changes settings by itself</td><td>Manual camera app; lock everything; bare photo at the start and end to catch drift</td></tr>
+  <tr><td>Sunscreen spreads unevenly</td><td>Same spreading routine each time; 3 squares per condition; actual weights recorded</td></tr>
+  <tr><td>Glare on the plastic</td><td>Angle the light, use a diffuser, check for over-bright pixels</td></tr>
+  <tr><td>Wrong card in a photo</td><td>Re-shoot and log it in the deviation log</td></tr>
+  <tr><td>Running out of time</td><td>Test run on Day 5; spare days 12-14; backup project</td></tr>
+  <tr><td>Results show no effect</td><td>Still a valid finding. If the equivalence test shows no meaningful change, that is reassuring news for Tampa residents</td></tr>
+ </tbody></table></div>
+ <div class="box">
+  <h3>Backup project: ShadeUV</h3>
+  <p>How much UV reaches people waiting under Tampa bus-stop shelters? Can a phone photo of the sky predict a shelter's protection? We would use a UV meter inside and outside 30 or more shelters, plus sky photos. It is safe, cheap and very local, but similar shade studies exist, so it is less original.</p>
+ </div>
+</div></section>
+
+<!-- ============================================================ REFS -->
+<section id="refs" class="band"><div class="wrap">
+ <h2>References</h2>
+ <p><span class="pill v">verified</span> = we read the original record. <span class="pill c">check</span> = open the source and confirm before putting it on the poster. For PubMed items, use PubMed's "Cite" button to get the full author list in APA.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Source (APA)</th><th>What we use it for</th><th>Status</th></tr></thead><tbody id="refs-body"></tbody></table></div>
+</div></section>
+
+<!-- ============================================================ TECH -->
+<section id="tech" class="band"><div class="wrap">
+ <h2>For the tech lead: the program is written and tested</h2>
+ <p>Project folder <code>SunShift</code>. Bench steps, survey and consent statement: <code>docs/PROTOCOL.md</code>. Spreadsheet for logs: <code>templates/SunShift_Data_Workbook.xlsx</code>.</p>
+ <details><summary>What each script does</summary>
+ <div class="scroll"><table><thead><tr><th>Step</th><th>Script</th><th>Job</th></tr></thead><tbody>
+  <tr><td>0-1</td><td><code>00_download_isic.py</code>, <code>01_build_splits.py</code></td><td>Get the images; choose 60 + 60 spots across skin tones, never ones the model trained on</td></tr>
+  <tr><td>2</td><td><code>02_make_print_sheets.py</code></td><td>Printable spots with corner markers, calibration targets, label cards, randomised photo plan</td></tr>
+  <tr><td>3</td><td><code>03_train.py</code></td><td>Train the melanoma model (Google Colab)</td></tr>
+  <tr><td>4</td><td><code>04_rectify.py</code></td><td>Read the cards and markers, line up every photo, quality check</td></tr>
+  <tr><td>5</td><td><code>05_fit_optics.py</code></td><td>Measure how much light each sunscreen layer passes, whitens and blurs</td></tr>
+  <tr><td>6-7</td><td><code>06_infer.py</code>, <code>07_analyze.py</code></td><td>Computer-model scores and statistics (extra measure)</td></tr>
+  <tr><td>7b</td><td><code>07b_warning_signs.py</code></td><td><b>Main result:</b> colour, border and pattern change for each sunscreen</td></tr>
+  <tr><td>9</td><td><code>09_clearcheck.py</code></td><td><b>Aim 2:</b> train and test ClearCheck (grouped cross-validation, AUROC, clues used)</td></tr>
+  <tr><td>8, 99</td><td><code>08_power.py</code>, <code>99_synthetic_e2e.py</code></td><td>Sample-size check; full self-test on fake data</td></tr>
+ </tbody></table></div>
+ </details>
+ <div class="warn"><b>Self-test = software check, not results.</b> The self-test makes fake spots, fakes photos through sunscreen layers with known effects, and runs the whole program. It proves the program can find an effect we planted. It says nothing about real sunscreen.</div>
+ <ul id="selftest">
+  <li><b>Final self-test (fake data, December 3, 2026):</b> 339 of 339 fake photos were read and passed quality checks. The program measured each fake sunscreen's light transmission, white cast and blur within about 0.02 of the values we built in.</li>
+  <li><b>Aim 1 found the planted pattern:</b> mineral hid the most, then tinted, then chemical, then plain lotion, and the thick amount hid more than the normal amount. The planted thick-mineral layer lowered colour contrast 45 percentage points more than clear plastic alone, with sheet-level p = 0.03 (6 fake sheets, the smallest p possible with 6).</li>
+  <li><b>Aim 2 (ClearCheck) worked on spots it never saw:</b> AUROC 0.94-0.96. It flagged 0% of clear-plastic photos and 100% of thick mineral and tinted photos. Its most-used clues were colour saturation, fine detail and how dark the darkest areas stay.</li>
+  <li><b>Problems the self-test caught and we fixed before any real photo:</b>
+   <ul>
+    <li>A blur-based quality check would have thrown out the photos showing the effect.</li>
+    <li>Blur and exposure measurements were being thrown off by noise.</li>
+    <li>Testing spot by spot gave about 48% false alarms. Testing by sheet gives about 5%.</li>
+    <li>ClearCheck was learning to spot the plastic instead of the sunscreen. It now trains only on photos through plastic.</li>
+   </ul>
+  </li>
+ </ul>
+</div></section>
+</main>
+
+<footer class="band" style="background:var(--panel)"><div class="wrap">
+ <p style="font-size:14px;color:var(--mute)">Research plan prepared December 2026. It contains no experimental results. Statistics come from the cited public sources.</p>
+</div></footer>
+
+<script>
+{
+const rubric=[["Research question",10,1],["Title",5,1],["References",5,1],["Acknowledgement",5,1],["Abstract",10,1],["Method",10,1],["Results",10,1],["Conclusions",10,1],["Images",10,1],["Artistic design",10,1],["Appearance",10,1],["Elevator pitch",15,2],["Presenting research",15,2],["Connection to poster",15,2],["Voice",5,2],["Stage presence",5,2],["Diction",5,2],["Team participation",5,2],["Poster size",5,2]];
+document.getElementById('rubric').innerHTML=rubric.map(([n,p,r])=>`<div class="row"><span>${n}</span><div class="track"><div class="fill${r===2?' hi':''}" style="width:${p/15*100}%"></div></div><span class="v">${p} pts · Round ${r===1?'One':'Two'}</span></div>`).join('')+`<p style="font-size:13.5px;color:var(--mute);margin-top:8px">Round One poster 95 (teal) + Round Two talk 70 (orange) = 165.</p>`;
+const county=[["Sarasota",37.7,35.6,40.0],["Manatee",37.5,35.4,39.8],["Pasco",33.9,32.1,35.8],["Polk",32.2,30.6,33.9],["Pinellas",29.6,28.3,31.0],["Florida",26.8,26.5,27.0],["Hillsborough",26.7,25.6,27.9],["United States",23.8,23.7,23.8]];
+const mx=42;
+document.getElementById('county').innerHTML=county.map(([n,v,l,h])=>`<div class="row"><span>${n==='Hillsborough'?'<b>'+n+'</b>':n}</span><div class="track"><div class="fill${n==='Hillsborough'?' hi':''}" style="width:${v/mx*100}%"></div><div class="ci" style="left:${l/mx*100}%;width:${Math.max(.4,(h-l)/mx*100)}%"></div></div><span class="v">${v.toFixed(1)} (${l}-${h})</span></div>`).join('');
+const G=[["Setup and approvals",1,4,""],["Print the spots",2,4,""],["Test run + go/no-go",5,6,"o"],["Main photos",7,11,"o"],["Re-shoots, spare days",12,14,""],["Survey and store count",2,14,""],["Analysis + ClearCheck",15,20,""],["Community talk",21,23,""],["Poster",24,28,"o"],["Check and rehearse",29,30,""]];
+document.getElementById('gantt').innerHTML=G.map(([n,a,b,o])=>`<div class="g"><span>${n}</span><div class="t"><div class="s ${o}" style="left:${(a-1)/30*100}%;width:${(b-a+1)/30*100}%">D${a}${b>a?'-'+b:''}</div></div></div>`).join('');
+const R=[
+["American Cancer Society. (2026). Estimated number of new cases for selected cancers by state, US, 2026. Cancer Facts & Figures 2026.","Florida 10,530 melanomas, 2nd to California","v"],
+["National Cancer Institute & Centers for Disease Control and Prevention. (2025). State Cancer Profiles: Incidence rates by county, Florida, melanoma of the skin, 2019-2023. https://statecancerprofiles.cancer.gov","County rates and trends","v"],
+["HOSA-Future Health Professionals. (2026). Research Poster ILC guidelines. https://hosa.org","Event rules and rubrics","v"],
+["Gyllencreutz, J. D., Boström, K. B., & Terstappen, K. (2013). Does it look like melanoma? A pilot study of the effect of sunless tanning on dermoscopy of pigmented skin lesions. British Journal of Dermatology, 168(4), 867-870. https://doi.org/10.1111/bjd.12194","Closest prior study: self-tanner changed doctors' dermoscopy calls","v"],
+["Stolz, W., Riemann, A., Cognetta, A. B., et al. (1994). ABCD rule of dermatoscopy: A new practical method for early recognition of malignant melanoma. European Journal of Dermatology, 4, 521-527.","The colour, border and structure warning signs we measure","c"],
+["Abbasi, N. R., Shaw, H. M., Rigel, D. S., et al. (2004). Early diagnosis of cutaneous melanoma: Revisiting the ABCD criteria. JAMA, 292(22), 2771-2776.","ABCDE warning signs for the handout","c"],
+["Sonthalia, S., Yumeen, S., & Kaliyadan, F. (2023). Dermoscopy overview and extradiagnostic applications. In StatPearls. StatPearls Publishing.","Clean sunscreen and make-up off before dermoscopy (confirm the wording)","c"],
+["Petersen, B., & Wulf, H. C. (2014). Application of sunscreen: Theory and reality. Photodermatology, Photoimmunology & Photomedicine, 30(2-3), 96-101. https://doi.org/10.1111/phpp.12099","Label-test 2 mg/cm² vs real use about 0.4-1.0 mg/cm²","c"],
+["Winkler, J. K., et al. (2019). Association between surgical skin markings in dermoscopic images and diagnostic performance of a deep learning convolutional neural network for melanoma recognition. JAMA Dermatology, 155(10), 1135-1141. https://doi.org/10.1001/jamadermatol.2019.1735","Marks on skin fooled a melanoma computer model","v"],
+["Daneshjou, R., et al. (2022). Disparities in dermatology AI performance on a diverse, curated clinical image set. Science Advances, 8(32), eabq6147.","Skin-tone limitation","v"],
+["Tschandl, P., Rosendahl, C., & Kittler, H. (2018). The HAM10000 dataset, a large collection of multi-source dermatoscopic images of common pigmented skin lesions. Scientific Data, 5, 180161.","Image source (cite with Codella 2018 and Combalia 2019, as ISIC asks)","v"],
+["Jalaboi, R., Winther, O., & Galimzianova, A. (2023). Explainable image quality assessments in teledermatological photography. Telemedicine and e-Health, 29(9), 1342-1348. https://doi.org/10.1089/tmj.2022.0405","Existing photo-quality AI (blur, lighting); none checks sunscreen","v"],
+["Jeong, H. K., Park, C., Jiang, S. W., Nicholas, M., Chen, S., Henao, R., et al. (2024). Image quality assessment using convolutional neural network in clinical skin images. JID Innovations, 4(4), 100285. https://doi.org/10.1016/j.xjidi.2024.100285","Existing photo-quality AI for skin images","v"],
+["Bland, J. M., & Altman, D. G. (1986). Statistical methods for assessing agreement between two methods of clinical measurement. The Lancet, 327(8476), 307-310.","Noise line (repeatability)","c"],
+["NOAA Climate Prediction Center & U.S. EPA. (2026). UV Index forecast bulletin.","Tampa UV index 11 on a summer day","c"],
+["Mineral sunscreen white-cast studies: Journal of Drugs in Dermatology trial (2026) and PLoS One scoring study (2025, PMID 40857339).","White cast stronger on darker skin","c"]];
+document.getElementById('refs-body').innerHTML=R.map(([t,f,s])=>`<tr><td>${t}</td><td>${f}</td><td><span class="pill ${s}">${s==='v'?'verified':'check'}</span></td></tr>`).join('');
+for(const b of document.querySelectorAll('.copy')){const lab=b.textContent;b.addEventListener('click',async()=>{const t=document.getElementById(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied';}catch(e){b.textContent='Select the text above to copy';}setTimeout(()=>{b.textContent=lab},2200)})}
+}
+</script>
+</body>
+</html>
