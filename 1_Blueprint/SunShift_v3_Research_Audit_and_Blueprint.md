@@ -4,6 +4,8 @@ Dec 3, 2026 · SunShift team (HOSA Research Poster 2026-27)
 
 **Verdict: keep SunShift, narrow it, and finish it by Jan 3.** The core bench experiment (printed dermoscopic lesions photographed through weighed product films) is sound and already engineered. Three parts of the recent rewrite fail verification and should go. The one real gap in clinical guidance is sunscreen, not makeup, so sunscreen becomes the centre of the story.
 
+**Community research is a full part of v3.** An anonymous survey of Tampa Bay residents aged 13 and older asks what people wear on their skin and what they plan to do before a skin check. It sits beside an audit of what local practices tell patients, so the lab result can be read against real local habits.
+
 **What checking the primary sources changed (Dec 3, 2026):**
 
 1. **There is no documented doctor disagreement.** All 6 prep pages opened (Henry Ford, MD Anderson, Cleveland Clinic, Skin Cancer Foundation, MedlinePlus, American Cancer Society) say to remove makeup and nail polish. Only Henry Ford mentions sunscreen, and it *allows* it ("nothing on your face but sunscreen"). It also allows self-tanner ("That's fine"). The defensible gap: guidance is silent or permissive on sunscreen.
@@ -14,8 +16,8 @@ Dec 3, 2026 · SunShift team (HOSA Research Poster 2026-27)
 
 **The team votes on these by Dec 5:**
 
-- [ ] Adopt v3 (sunscreen-centred bench study + Tampa guidance audit + AI reader)
-- [ ] Drop the public photo-rating survey (reverses the Dec 3 decision; reasons in section B, Issue 5)
+- [ ] Adopt v3 (sunscreen-centred bench study + Tampa community survey + guidance audit + AI reader)
+- [ ] Replace the photo-rating survey with a community survey for ages 13+ (habits and plans, no lesion images; parent permission for under-18s; sections D-G and the appendix)
 - [ ] Drop the self-tanner day count and the wipe test on skin (no human-skin photos at all)
 - [ ] ClearCheck becomes exploratory: poster space only if it beats the one-number baseline
 - [ ] Polarized lighting stays in only if the Dec 12 pilot passes
@@ -31,14 +33,14 @@ The strongest version of SunShift is a controlled optical study. It asks whether
 **What is already strong:**
 
 - A working, self-tested pipeline (`SunShift code folder`): ArUco-aligned tiles, rectification, automatic QC, warning-sign metrics, sheet-level statistics, a synthetic end-to-end test.
-- The design avoids human subjects. Every number is the team's own measurement.
+- The bench study, audit and AI reader involve no human subjects. The one human-subjects part is the anonymous community survey (F), with consent and parent permission for under-18s. Every number is the team's own data.
 - The previous self-test already caught pseudo-replication (a lesion-level test gave about 48% false positives) and moved the test unit to the sheet.
 
 **What was weak:**
 
 - The problem framing ("doctors disagree") is not supported by any source opened.
 - Self-tanner cannot be modelled on plastic, and the in-vivo evidence points the other way.
-- The survey measured lay perception of dermoscopy images, not the research question.
+- The old photo-rating survey measured lay perception of dermoscopy images, not the research question; v3 replaces it with a habits-and-plans survey.
 - Seven components in five weeks over winter break, with an 80-150 response survey.
 - ML was justified as novelty, not as a measurement. ClearCheck's cross-validation leaked plate identity (fixed Dec 3, see H).
 
@@ -63,9 +65,9 @@ Each of the eight weaknesses has a concrete fix. None of the fixes needs human s
 | 2 | "Wouldn't the doctor just see it and wipe it off?" | The strongest judge objection. Without an answer, the result looks clinically empty. | **Measure noticeability as a second outcome.** For every film, compute *conspicuity*: the colour shift of the plain skin around the spot (ΔE00). Plot conspicuity against contrast loss. A product that changes lesion features but is hard to see is the case that matters; a product that is obvious will be removed. Claim Level B only (table in A). |
 | 3 | Self-tanner and Gyllencreutz 2013 | Self-tanner (DHA) colours skin by reacting with proteins in the skin's outer layer, which paper and plastic lack. Gyllencreutz found that self-tanner made facial lesions look **more** suspicious; body naevi showed no significant change. A 2026 systematic review calls the dermoscopy effect minor. | **Remove it from the experiment**; keep it in background, limitations and future work. Testing it validly needs real skin, approvals for minors, and weeks of daily photos. Poster line: "Self-tanner is a separate, already-studied question (false alarms, not hiding)." |
 | 4 | Plastic plates over prints are not skin | Absorption, drying, texture, gloss and spread differ on skin. The plate also lifts the film off the print. | Keep the phantom; this is a measurement model, not a skin model. Add: a **plain-lotion film control** (separates any film from filters and pigment), **thin cast acrylic (1.5 mm or less, thickness recorded)**, fixed 15-minute drying with time-since-spread logged, cross-polarized capture (dermatoscope-like, gated by the pilot), CIEDE2000 colour difference, and a gray-card plus calibration-target check every session. Never claim skin results. |
-| 5 | Public "would you get this checked?" survey | Lay people cannot read dermoscopy images. It measures perception, not exam conditions. It shows melanoma images to strangers, needs consent and review, and 80-150 holiday responses is unrealistic. | **Drop it.** The AI reader (H) gives a blinded, reproducible interpretation proxy. If the team insists on human data: an optional, advisor-approved, 3-question habits survey with no lesion images, reported only as a convenience sample. |
+| 5 | Public "would you get this checked?" survey | Lay people cannot read dermoscopy images. It measures perception, not exam conditions. It shows melanoma images to strangers, needs consent and review, and 80-150 holiday responses is unrealistic. | **Replace it.** Use a 13-question community survey of habits and plans, with no lesion images, for Tampa Bay residents aged 13+: anonymous, a consent page, parent permission for 13-17, target n = 150, reported as a convenience sample (F, G, appendix). The AI reader (H) stays the blinded interpretation proxy. |
 | 6 | Dermatology office inquiry | Without rules it can produce fabricated or cherry-picked "findings". A handful of offices is not representative. | **Keep it as a structured audit of published prep instructions.** Defined search frame (Hillsborough, Pinellas, Pasco), fixed coding sheet, 2 independent coders, Cohen's κ, date-stamped saved copies. Report totals only, never office names. Phone calls are optional, use one scripted question, and ask nothing about patients. Share results as student findings, never as instructions. |
-| 7 | Scope and timeline (7 parts, 5 weeks, winter break) | Risk of an unfinished poster. | **3 components:** (1) bench study, primary; (2) guidance audit, context; (3) AI reader, secondary. The ClearCheck model is exploratory. One dose (1.0 mg/cm²). Data collection ends Dec 21, the analysis is frozen Dec 23, and the PDF is uploaded Jan 8. |
+| 7 | Scope and timeline (7 parts, 5 weeks, winter break) | Risk of an unfinished poster. | **4 components:** (1) bench study, primary; (2) community survey, ages 13+; (3) guidance audit, context; (4) AI reader, secondary. The ClearCheck model is exploratory. One dose (1.0 mg/cm²). Bench capture ends Dec 21 and its analysis is frozen Dec 23; the survey closes Dec 27; the PDF is uploaded Jan 8. |
 | 8 | Unverified numbers and the "148-156 of 165" estimate | An unsupported number on a poster costs credibility. The estimate is not a forecast. | Every number traces to a row in the literature register (I) or to `results/`. The estimate is withdrawn; section L gives a criterion-by-criterion audit instead. Unverified so far: the "11.4% of women" sunless-tanning figure (not in the Dodds 2018 abstract), the StatPearls wording, and "Young 2021 6.5-22%". Drop them unless the full text is opened. |
 
 ## C. Additional issues discovered
@@ -95,7 +97,7 @@ The audit found 24 more problems; 2 code problems are already fixed. Severity: *
 | C19 | M | The regional upload date (assumed Jan 9) and the FL HOSA SLC rules are unverified. | Advisor confirms by Dec 7; the plan uploads Jan 8. |
 | C20 | L | "Warning signs" is ambiguous: the public ABCDE rule vs the dermoscopic ABCD rule (Nachbar 1994). | Use "dermoscopic features (colour contrast, border sharpness, structure detail)". |
 | C21 | L | The MD Anderson prep page was last reviewed Feb 27, 2017. | Cite it with its date. |
-| C22 | L | The "target population" of a bench study is unclear. | Define it: pigmented lesions as imaged at skin exams (ISIC images), and Tampa Bay dermatology practices (audit). |
+| C22 | L | The "target population" of a bench study is unclear. | Define it: pigmented lesions as imaged at skin exams (ISIC images), Tampa Bay residents aged 13+ (survey), and Tampa Bay dermatology practices (audit). |
 | C23 | L | The person capturing photos knows the condition, so capture cannot be blinded. | All measurements are automatic and the outline comes from bare photos, which limits bias; state it. |
 | C24 | L | ISIC images are CC BY-NC: attribution is required. | One reference line plus an acknowledgement. |
 
@@ -103,11 +105,14 @@ The audit found 24 more problems; 2 code problems are already fixed. Severity: *
 
 **Working title (team rewords it):** "Clear Enough to Check? How Sunscreen and Makeup Change What a Dermatoscope Sees"
 
-Three linked parts, each feeding the next:
+Four linked parts, each feeding the next:
 
-1. **Guidance audit (context, Tampa):** what Tampa Bay dermatology practices tell patients to remove before a skin exam. This establishes the gap (expected: makeup yes, sunscreen rarely), with the result reported whatever it is.
-2. **Bench study (primary):** 120 printed dermoscopic images (60 melanoma, 60 benign naevi) photographed bare, through a clean plate, and through 5 weighed films (plain lotion, clear chemical sunscreen, white mineral sunscreen, tinted mineral sunscreen, liquid foundation). Outcomes: lesion colour contrast (primary), border sharpness, structure detail, and the film's own noticeability.
-3. **AI reader (secondary):** a melanoma classifier, never trained on these 120 images, scores every photo. Does a film shift the melanoma score or flip a melanoma flag, compared with the clean plate?
+1. **Community survey (Tampa Bay, ages 13+):** an anonymous 13-question survey of what people wear on their skin, whether they have had skin checks, and what they plan to do with sunscreen and makeup before one. This is the community research arm: it shows how often the tested products are actually on people's skin.
+2. **Guidance audit (context, Tampa):** what Tampa Bay dermatology practices tell patients to remove before a skin exam. This establishes the gap (expected: makeup yes, sunscreen rarely), with the result reported whatever it is.
+3. **Bench study (primary):** 120 printed dermoscopic images (60 melanoma, 60 benign naevi) photographed bare, through a clean plate, and through 5 weighed films (plain lotion, clear chemical sunscreen, white mineral sunscreen, tinted mineral sunscreen, liquid foundation). Outcomes: lesion colour contrast (primary), border sharpness, structure detail, and the film's own noticeability.
+4. **AI reader (secondary):** a melanoma classifier, never trained on these 120 images, scores every photo. Does a film shift the melanoma score or flip a melanoma flag, compared with the clean plate?
+
+**How the parts connect:** the survey shows what people wear and plan to do, the audit shows what clinics tell them, and the bench study shows what those products do to a lesion's image. Together they answer one community question: do Tampa Bay residents arrive at skin checks with products that change what the dermatoscope sees?
 
 **Why sunscreen is the centre:** makeup is already covered by guidance, so it serves as the "known" comparator. Sunscreen is the product patients may legitimately wear into the exam.
 
@@ -130,6 +135,19 @@ Three linked parts, each feeding the next:
 - **H5 (pilot-gated):** cross-polarized lighting reduces the film effect, which would separate surface glare from scattering and pigment.
 
 **Exploratory, labelled as such:** melanoma vs naevus differences; perilesional skin tone (ITA); time since spread.
+
+**Community research question (survey):** among Tampa Bay residents aged 13 and older, how often do people wear sunscreen, tinted sunscreen and makeup, and what do they plan to do with them before a skin check?
+
+Survey outcomes, fixed before the survey opens (each is a % of respondents with a Wilson 95% CI):
+
+- **S1 (primary survey outcome):** what people would do with sunscreen on the skin being checked: leave it on, wash it off, ask the office first, or not sure (Q7).
+- **S2:** % who wear sunscreen on 5 or more days in a typical summer week (Q4).
+- **S3:** % who use a tinted, mineral or SPF-makeup product, the types the bench study tests (Q5).
+- **S4:** among people who have had a skin check, % who were told what to remove, and whether sunscreen was mentioned (Q9).
+- **S5:** spot photos for a doctor or app, whether products were removed first, and trust in skin-check apps (Q10-Q12).
+- **One planned comparison:** teens (13-17) vs adults (18+) on S1 and S2, Holm-corrected across the 2 tests.
+
+S1 has no right or wrong answer, because guidance itself is silent or permissive on sunscreen. The survey measures what people do, not whether they are wrong.
 
 ## F. Complete experimental design
 
@@ -193,9 +211,27 @@ A photo is excluded only for: card missing, fewer than 2 markers, reprojection o
 
 For a second team to repeat it: protocol v3.0, `config.yaml` with seeds, the phantom list (ISIC IDs), plate log, capture log, environment log, deviation log, the commit hash of the code, software versions (`pip freeze`), and the raw photos (CC BY-NC, as derivatives of ISIC).
 
+### Community survey (Tampa Bay, ages 13+)
+
+The community arm asks what people actually wear and plan to do, so the bench result can be read against real habits. HOSA lists surveys as an accepted method and states: "It is the team's responsibility to obtain informed consent from any participants involved in their research. While formal IRB approval is not required for HOSA projects, competitors are expected to follow ethical research practices and document content appropriately." (Research Poster guidelines, September 2026.)
+
+| Part | Plan |
+| --- | --- |
+| Target population | Tampa Bay residents aged 13 and older (Hillsborough, Pinellas, Pasco and nearby counties). Under-13s are excluded. |
+| Sample | Convenience sample, reported as one. Target n = 150 (worst-case margin about ±8 percentage points at 95%); minimum to report n = 100 (about ±10). Teens and adults are both recruited. |
+| Recruitment | A flyer with a QR code through the school HOSA chapter and classes (only if the school allows it), families, neighbours, faith and sports groups, and community events. The survey asks how each person got the link, so the sample can be described. |
+| Consent, 18+ | The first page explains the study; choosing "I agree" is consent. |
+| Permission, 13-17 | A parent or guardian says yes before the teen starts, and the teen agrees on the first page. The advisor picks the method: (A) **parent-first link**, where parents get the letter and pass the link on, or (B) school permission slips under school rules. The advisor keeps any slips; they are never linked to answers. |
+| Anonymity | No names, emails, birthdays, photos, free-text boxes or medical records. County only, no ZIP code. Every question can be skipped. |
+| Form settings | Google Forms: email collection off, "limit to 1 response" off (it requires sign-in), no file uploads, response receipts off. |
+| Questions | 13 questions, about 3 minutes, no lesion images (appendix). Pretested with 5 people (2 teens, 3 adults) reading aloud; pretest answers are discarded and the form is locked before it opens. |
+| Timing | Approvals Dec 4-7, build and pretest Dec 7-8, open Dec 9-27. School recruitment happens Dec 9-18, before winter break. |
+| Data handling | Responses stay in the team's form account, visible to the team and advisor only. Raw answers never go in the public repository; only totals are shared. Raw exports are deleted after the ILC (May 2027). |
+| Pre-registered exclusions | Only blank submissions and the "do not take part" or "under 13" choices. Everything else counts. |
+
 ### How data is shared (HOSA Methods item 4)
 
-An open data and code folder, a one-page plain-language summary sent to the audited practices **for information**, a chapter presentation, and the poster at regional, state and ILC.
+An open code folder with the bench data and survey totals (never individual survey answers), a one-page plain-language summary sent to the audited practices **for information**, a one-page results sheet for survey takers and the school, a chapter presentation, and the poster at regional, state and ILC.
 
 ## G. Quantitative analysis framework
 
@@ -241,6 +277,14 @@ The same is calculated for the 2 clean passes (the plate's own noise). Bland-Alt
 ### Guidance audit analysis
 
 Per coded item (mentions makeup, nail polish, sunscreen, self-tanner, lotion, "bare skin", dermoscopy): count, %, and Wilson 95% CI. Inter-coder agreement is Cohen's κ per item; disagreements are resolved by discussion and logged.
+
+### Community survey analysis
+
+- Every question: count, %, and Wilson 95% CI, with its own n (skipped answers are left out of that question only).
+- Q5 is check-all-that-apply: report the % of respondents choosing each product type.
+- Teens vs adults (S1: leave sunscreen on vs any other answer; S2: 5+ days vs fewer): difference in % with a 95% CI and Fisher's exact test, Holm across the 2 tests. Everything else is descriptive.
+- No group smaller than 10 is reported on its own. No weighting: the numbers describe respondents, not all of Tampa Bay.
+- Person D runs the tallies; person C re-runs them from the exported sheet, and the numbers must match exactly (Dec 28).
 
 ### Data levels (never overwrite a lower level)
 
@@ -343,6 +387,8 @@ The experiment needs roughly $150-250 of new items if the team already owns a ph
 | Linear polarizer film sheet + clip-on rotatable lens polarizer | Cross-polarized state (H5) | Optional (pilot-gated) | Drop H5 | Amazon | $15-35 |
 | Google Colab (free GPU) | Train the AI reader | Optional (tier 2) | Drop tier 2 | Online | $0 |
 | 48 × 36 in matte poster print | Required at ILC | Essential (later) | School print office | School, FedEx Office | check quote |
+| Google Forms (no sign-in, email collection off) | Community survey | Essential (survey) | Microsoft Forms | Online | $0 |
+| Flyers with a QR code; parent letters (and slips, if the school uses them) | Recruitment and parent permission | Essential (survey) | Digital only | School printer | $0-10 |
 
 **Product rule:** buy at one Tampa store in one trip. Pick the product with the most shelf facings in each category and log facings, SPF, filter type, price and photos of the active-ingredient panel. This is a 30-minute selection log, not the old multi-store audit.
 
@@ -350,20 +396,22 @@ The experiment needs roughly $150-250 of new items if the team already owns a ph
 
 ## K. Shortened schedule
 
-The hands-on work finishes before Christmas: data collection by Dec 21, analysis frozen Dec 23, and the PDF uploaded Jan 8. That is 5 weeks, with about 4 of them working weeks. Owners: **A** photo, **B** product lab and verification, **C** data and ML, **D** health, community and literature. School and holiday dates are assumptions; the advisor confirms the deadline.
+The bench work finishes before Christmas: photos by Dec 21 and analysis frozen Dec 23. The community survey runs Dec 9-27, with school recruitment before winter break. The PDF is uploaded Jan 8. That is 5 weeks, with about 4 of them working weeks. Owners: **A** photo, **B** product lab and verification, **C** data and ML, **D** health, community and literature. School and holiday dates are assumptions; the advisor confirms the deadline.
 
 &#91;embedded content: SunShift v3 schedule · Dec 4, 2026 to Jan 22, 2027\]
 
-The week of Dec 24-Jan 3 carries only desk work (writing, figures, the audit), so holiday travel cannot stall data collection.
+The week of Dec 24-Jan 3 carries only desk work and the last survey days, which need only a shared link, so holiday travel cannot stall data collection.
 
 | Dates | Task | Owner | Hours | Depends on | Output | Done when |
 | --- | --- | --- | --- | --- | --- | --- |
 | Dec 4-5 | Team vote on v3 and the 5 decisions; word the research question | All | 1.5 | this doc | decision log | 4 votes recorded |
 | Dec 4-7 | Advisor approvals and deadline check | D | 1 | vote | written reply | email on file |
+| Dec 4-8 | Survey: advisor and school approval, parent letter, build the form, pretest with 5 people | D (+ B) | 4 | vote | approved form, letter, flyer with QR | pretest done, form locked |
 | Dec 5-6 | Buy materials; one-store product selection log | B | 3 | vote | products, plates, scale | purchase log complete |
 | Dec 5-8 | ISIC phantom selection (Colab), print sheets, size check | C, A | 4 | — | 11 sheets + calibration | 30.0 ± 0.3 mm on 3 tiles |
 | Dec 7-10 | Code v3 (see O) + self-test | C | 6 | — | passing `99_synthetic_e2e.py` | self-test passes |
 | Dec 8-18 | Guidance audit: frame, saved copies, 2 coders, κ | D (+ B coding) | 8 | approval | coding sheet | all rows double-coded |
+| Dec 9-27 | Community survey open: school HOSA chapter and classes (before break), families, community groups and events | D lead, all recruit | 6 | approval | responses | closes Dec 27 (target n = 150) |
 | Dec 9-18 | AI reader training on Colab | C | 5 (mostly waiting) | phantom split | checkpoints + validation AUROC | go/no-go Dec 18 |
 | Dec 12 | Pilot: sheet SP, all conditions, frosted control, polarizer check | A, B | 4 | prints, code | pilot photos | QC passes |
 | Dec 13 | Pilot analysis, power re-run, protocol v3.0 frozen, pre-registration emailed | C, all | 3 | pilot | timestamped email | advisor has it |
@@ -372,6 +420,7 @@ The week of Dec 24-Jan 3 carries only desk work (writing, figures, the audit), s
 | Dec 20 | Main session M3 (sheets 8-10) | A, B | 3 | M2 | photos + logs | QC clean |
 | Dec 21 | Make-up session (re-shoots only) | A, B | 2 | QC | complete dataset | 0 missing passes |
 | Dec 21-23 | Full analysis; independent re-run on a second computer | C, B | 6 | data | `results_summary.md` | numbers match exactly |
+| Dec 28 | Survey analysis: tallies, Wilson CIs, teens vs adults | D (C re-runs) | 3 | survey closed | survey\_summary.md | re-run numbers match |
 | Dec 22-30 | Poster text + 5 figures | All (C figures) | 10 | results | poster v1 | word counts met |
 | Dec 24-27 | ClearCheck (optional) | C | 3 | results | `clearcheck_summary.md` | beats baseline, or dropped |
 | Dec 31-Jan 2 | Scientific audit: rubric checklist, claim trace, proofreading | B, D | 4 | poster v1 | poster v2 | every number traced |
@@ -387,14 +436,14 @@ Source: *Research Poster ILC Guidelines (September 2026)*, 10 pages (local copy 
 
 | Criterion (pts) | HOSA requires | v3 status | Gap and correction | Impact |
 | --- | --- | --- | --- | --- |
-| A1 Research question (10) | Health-related, specific, deep understanding of a **local** issue, thoroughly developed | Specific and measurable (E); local hook verified (Hillsborough +2.1%/yr; Tampa guidance audit) | Do not overstate locality: the bench study is general; the audit and product choice are local. Team rewrites the question in its own words | High |
+| A1 Research question (10) | Health-related, specific, deep understanding of a **local** issue, thoroughly developed | Specific and measurable (E); local hook verified (Hillsborough +2.1%/yr; Tampa guidance audit; Tampa Bay community survey, ages 13+) | Do not overstate locality: the bench study is general; the survey, the audit and the product choice are local. Team rewrites the question in its own words | High |
 | B1 Title (5, all-or-nothing) | Title + every name, Division (SS), Chapter #, School, Chartered Association (Florida HOSA); 100 words max | Not yet written | Missing any one item = 0. Checklist in M | High (easy) |
 | B2 References (5, all-or-nothing) | At least 1; APA preferred; about 100 words suggested | 5-6 bold entries in I | APA 7, about 100 words; register in the handout | Low risk |
 | B3 Acknowledgements (5, all-or-nothing) | At least one person or organization | Advisor; ISIC archive | Add any reviewer only with permission | Low risk |
 | B4 Abstract (10) | Purpose, problem, design, objectives, significant findings, interpretation; 250 words suggested | Needs real results | Draft the frame now, fill numbers Dec 23; must contain the primary effect + CI + p | High |
-| B5 Method (10) | All 5: (1) target population, (2) how data were collected, (3) how analyzed, (4) **how shared**, (5) errors and biases; 200 words suggested | All 5 designed (F, G) | 4 of 5 drops it to 6 points. Use 5 labelled sub-bullets matching the rubric words | High |
+| B5 Method (10) | All 5: (1) target population, (2) how data were collected, (3) how analyzed, (4) **how shared**, (5) errors and biases; 200 words suggested | All 5 designed (F, G); the population covers the phantom images, the survey respondents and the audited practices | 4 of 5 drops it to 6 points. Use 5 labelled sub-bullets matching the rubric words | High |
 | B6 Results (10) | Qualitative + quantitative, analysis shown, why results matter, charts | Pending data | One sentence per figure: what + number + why it matters | High |
-| B7 Conclusions (10) | Justify the question, relevance to the community and world, **why conclusive**; out-of-scope conclusions score 0 | Scope guard written (D) | "Conclusive" = beyond the RC + Holm-corrected + robust in sensitivity analyses. Never claim clinical harm | High |
+| B7 Conclusions (10) | Justify the question, relevance to the community and world, **why conclusive**; out-of-scope conclusions score 0 | Scope guard written (D); the survey supplies the community relevance | "Conclusive" = beyond the RC + Holm-corrected + robust in sensitivity analyses. Never claim clinical harm | High |
 | B8 Images (10) | **2-5** images (graphs, tables, illustrations, photos, logos); 0-1 or more than 5 = **0** | 5 planned (M) | Count logos and tables. No sixth item. Italic captions of 18 pt or more | **Critical** |
 | C1 Artistic design (10) | Vibrant, balanced, "wow" | Not started | Light background, one accent colour, the before/after strip as the hero | Medium |
 | C2 Appearance and organization (10) | Neat, error-free, logical flow, readable at 3 ft, digital | Not started | Tips (not required): title 65 pt or more, headings 48 pt or more, text 24 pt or more (36-42 suggested); left-justified, third person, active voice; 2 proofreaders | Medium |
@@ -407,21 +456,21 @@ Source: *Research Poster ILC Guidelines (September 2026)*, 10 pages (local copy 
 | Presentation of research (15) | Organized; question, methods, results, implications; speak without notes | Each member owns one part and can answer N without notes |
 | Connection to poster (15) | Complements, does not duplicate; points at figures | Talk tells the story behind each figure; do not read text |
 | Voice (5), stage presence (5), diction (5) | Variation, poise, no fillers | 6 timed rehearsals, recorded |
-| Team participation (5) | All four speak, roughly equal parts | About 75 s each: A setup, B products, C results, D community and guidance |
+| Team participation (5) | All four speak, roughly equal parts | About 75 s each: A setup, B products, C results, D community survey and guidance audit |
 | Poster size (5) | 48 × 36 in, landscape | Set the canvas to 48 × 36 in from day 1 |
 
 **Also:** business attire or the HOSA uniform earns bonus points (all members). Bring photo ID. Notecards are allowed (electronic ones are not shown to judges). At ILC, each team has 5 minutes to pin up its poster (4 push pins provided). SLC upload rules and dates come from the advisor; the ILC upload is separate.
 
 ## M. Final poster architecture
 
-The poster is 48 × 36 in landscape with three columns, read top-left to bottom-right. It has exactly 5 images and no logos. The story in one line: *guidance says remove makeup but not sunscreen → we measured what each does to a melanoma's look → here is the change and how noticeable it is → ask before a dermoscopy exam.*
+The poster is 48 × 36 in landscape with three columns, read top-left to bottom-right. It has exactly 5 images and no logos. The story in one line: *guidance says remove makeup but not sunscreen → Tampa Bay residents told us what they wear → we measured what each does to a melanoma's look → here is the change and how noticeable it is → ask before a dermoscopy exam.*
 
 ### Layout
 
 | Zone | Content | Words (HOSA suggested max) |
 | --- | --- | --- |
 | Top banner | Title; names; Division: Secondary; Chapter #; School; Florida HOSA | ≤ 100 (title rule) |
-| Left column | Abstract; Research question box; Background (2 bullets: Hillsborough +2.1%/yr; guidance gap) | Abstract ≤ 250 |
+| Left column | Abstract; Research question box; Background (2 bullets: Hillsborough +2.1%/yr; guidance gap); Community survey box (who answered: n, age groups, how recruited) | Abstract ≤ 250 |
 | Middle column | Methods as 5 labelled bullets (population, collection, analysis, sharing, errors and biases); Figure 1; Figure 2 | Methods ≤ 200 |
 | Right column | Results; Figures 3-5; Conclusions; References; Acknowledgements | Results ≤ 200; Conclusions ≤ 200; References about 100 |
 
@@ -431,7 +480,7 @@ The poster is 48 × 36 in landscape with three columns, read top-left to bottom-
 2. **Hero before/after strip:** one melanoma under bare, clean, lotion, chemical, mineral, tinted and foundation, with ΔE00 contrast printed under each. Built as one image.
 3. **Main result:** dot plot of sheet-level contrast change (ΔE00) per product; the 10 sheet dots, median, 95% CI, and a shaded RC noise band.
 4. **Noticeability vs effect:** conspicuity (x) vs contrast loss (y), one colour per product, with quadrant lines at the RC. The top-left quadrant reads "changes the lesion but hard to see".
-5. **Tampa guidance audit:** horizontal bars, % of practices mentioning makeup, nail polish, sunscreen and self-tanner, with Wilson CIs and n.
+5. **Tampa community gap:** one chart with two groups of horizontal bars on the same % axis, each with Wilson CIs and n. Survey: wears sunscreen 5+ days a week; uses tinted or SPF makeup; would leave sunscreen on for a skin check; was told what to remove. Practices: mention makeup; mention sunscreen. Built as one image.
 
 The AI-reader result goes in Results as one sentence with numbers, not a sixth image.
 
@@ -446,7 +495,7 @@ The AI-reader result goes in Results as one sentence with numbers, not a sixth i
 
 ### Writing rules
 
-Third person and active voice ("The team measured..."). Bullets over sentences. Bold for emphasis; no underline, no ALL CAPS. Left-justified. Italic captions of 18 pt or more. No dark background. Every number on the poster matches `results_summary.md`. Wording to use: "lowered colour contrast in our image model", not "hides melanoma"; never "skip sunscreen".
+Third person and active voice ("The team measured..."). Bullets over sentences. Bold for emphasis; no underline, no ALL CAPS. Left-justified. Italic captions of 18 pt or more. No dark background. Every number on the poster matches `results_summary.md`. Wording to use: "lowered colour contrast in our image model", not "hides melanoma"; never "skip sunscreen". Survey numbers always carry their n and say "of respondents", never "of Tampa residents".
 
 ### Handout and QR (optional)
 
@@ -472,6 +521,10 @@ Every member must answer each question in 20 seconds without notes. Brackets mar
 | 12 | "So should people stop wearing sunscreen?" | "No. Wear it every day. Our result is about the exam: ask whether to wash it off before a dermoscopy check." |
 | 13 | "Why polarized light?" | "Most modern dermatoscopes use polarized light, which cuts surface shine. Comparing both tells us whether the effect is shine, which a dermatoscope removes, or scattering and pigment, which it doesn't." (Only if H5 ran.) |
 | 14 | "What would you do next?" | "Test on real skin with a dermatologist and proper approval, include darker skin tones, and test whether a standard wipe removes the effect." |
+| 15 | "Is your survey representative of Tampa?" | "No, and we say so. It's a convenience sample of \[n\] people reached through our school and community. Every number carries its n and a 95% interval, and we show who answered by age group and how they got the link." |
+| 16 | "How did you protect the teens who took it?" | "It was anonymous: no names, emails or photos, and every question could be skipped. Teens took it only after a parent said yes, using the method our advisor approved, and no one under 13 took part. HOSA requires informed consent, and we kept any permission records apart from the answers." |
+| 17 | "What does the survey add to the lab result?" | "The lab shows what a product does to the image. The survey shows how often people in our community actually wear those products, and what they plan to do before a skin check: \[x\]% of respondents said they would leave sunscreen on." |
+| 18 | "Why not show people the mole photos and ask what they see?" | "People without training can't read close-up mole images, and showing possible melanoma images to teens isn't appropriate. The AI reader handles interpretation; the survey asks about habits and plans." |
 
 ## O. Final readiness assessment
 
@@ -480,7 +533,7 @@ The project is not ready to start main data collection. Six blockers must clear 
 ### Must be done before the first main photo
 
 - [ ] Team vote on v3 and the 5 decisions at the top (Dec 5)
-- [ ] Advisor approval in writing: bench study at home or school, guidance audit (+ optional phone script), no human subjects, AI-use disclosure (Dec 7)
+- [ ] Advisor approval in writing: bench study at home or school, guidance audit (+ optional phone script), the community survey with its parent-permission method and any school or district survey rules, AI-use disclosure (Dec 7); survey pretested and locked (Dec 8)
 - [ ] Advisor confirms the regional upload date, FL HOSA SLC rules, and the GRR rules on AI and data collection (Dec 7)
 - [ ] Code updated to v3 and the self-test passes: products include foundation, dose 1.0 only, ΔE00 in `07b`, conspicuity K and glare G, polarization column, capture plan regenerated (person C, Dec 10)
 - [ ] Pilot passed: frosted positive control detected; RC measured; clean plate under crossed polarizers within RC (or polarization dropped); `08_power.py` re-run (Dec 13)
@@ -490,7 +543,7 @@ The project is not ready to start main data collection. Six blockers must clear 
 
 | Risk | Likelihood | Fallback |
 | --- | --- | --- |
-| Advisor reply is slow | Medium | The bench study needs no human-subject approval; start the purchases, and hold only the phone script |
+| Advisor reply is slow | Medium | The bench study needs no human-subject approval; start the purchases, and hold only the survey and the phone script |
 | Upload deadline earlier than Jan 9 | Medium | Compress K's poster week; data is complete by Dec 21 either way |
 | Polarized pilot fails (fringes) | Medium | Drop H5; single lighting state, 1,080 photos |
 | AI reader not trained by Dec 18 | Medium | Drop tier 2 from the poster; mention it as future work |
@@ -498,10 +551,12 @@ The project is not ready to start main data collection. Six blockers must clear 
 | No product effect beyond RC | Possible | A valid result: "sunscreen is optically neutral in this model". Report it with the same honesty; the guidance-gap story still holds |
 | Winter break availability | High | All capture done by Dec 21; analysis by C needs no lab |
 | ISIC download size (9.8 GB) | Low | Colab only; phantoms need just 132 images |
+| Fewer than 150 survey responses | Medium | Close on Dec 27 anyway and report the real n with its wider intervals; never extend the survey after looking at results |
+| School says no to surveying students, or permission is slow | Medium | Recruit teens through parents outside school (parent-first link); adults still count; report teen numbers only if n is 10 or more |
 
 ### Unresolved and not claimable until verified
 
-The "11.4% of women" sunless-tanning figure; the StatPearls wording; "Young 2021 6.5-22%"; that no prior study exists (finish the 878-hit screen); the full texts of Mahy 1994 and Pogue 2006; the Codella 2018 and Combalia 2019 dataset citations.
+The "11.4% of women" sunless-tanning figure; the StatPearls wording; "Young 2021 6.5-22%"; that no prior study exists (finish the 878-hit screen); the full texts of Mahy 1994 and Pogue 2006; the Codella 2018 and Combalia 2019 dataset citations; whether the school or district requires its own approval for a student survey.
 
 ## Appendix: templates
 
@@ -569,3 +624,34 @@ DV01,2026-12-19,A,film touched on T043,IMG_4412,reshot as IMG_4413,C
 - [ ] Exclusions match the pre-registered rules; the count of excluded photos is reported per product
 - [ ] Holm correction applied to the right families
 - [ ] Figures regenerated from code, not edited by hand
+
+### Community survey (v3, ages 13+; also in `docs/SURVEY.md`)
+
+**First page (everyone):** "We are high-school HOSA students in Tampa Bay studying sunscreen, makeup and skin checks. This survey takes about 3 minutes. It is voluntary and anonymous: we do not ask for your name, email, photos or medical records. You may skip any question or stop at any time. We share results only as totals. You must be 13 or older. If you are 13 to 17, a parent or guardian must say yes before you start."
+
+**Q0 (required):** I am 18 or older and agree to take part / I am 13 to 17, my parent or guardian said yes, and I agree to take part / I do not want to take part (ends) / I am under 13 (ends)
+
+1. Your age group: 13-17 / 18-29 / 30-49 / 50-64 / 65 or older
+2. Where do you live? Hillsborough / Pinellas / Pasco / another Florida county / outside Florida / prefer not to say
+3. How did you get this survey? School or HOSA / family or friend / community group or event / other
+4. In a typical summer week, on how many days do you put sunscreen on your face or body? 0 / 1-2 / 3-4 / 5-6 / 7
+5. Which of these do you use? (check all that apply) Regular sunscreen lotion or spray / mineral sunscreen (zinc or titanium) / tinted sunscreen / moisturizer or makeup with SPF / foundation or concealer / none of these / not sure
+6. Have you ever had a skin check by a doctor, dermatologist or nurse? Yes, in the past year / yes, more than a year ago / no / not sure
+7. Imagine you have a skin check tomorrow. What would you do with sunscreen on the skin being checked? Leave it on / wash it off / ask the office first / not sure
+8. Same question for makeup or tinted products: Leave it on / wash it off / ask the office first / not sure / I don't wear these
+9. Has a doctor's office ever told you what to remove before a skin check? Yes, and sunscreen was mentioned / yes, but sunscreen was not mentioned / no / don't remember / I've never had a skin check
+10. Have you ever photographed a spot on your skin to show a doctor, use in a telehealth visit, or check with an app? Doctor or telehealth / app / both / no
+11. If yes: did you remove sunscreen or makeup before taking the photo? Yes / no / wasn't wearing any / don't remember
+12. How much would you trust a phone app's answer about a mole? Not at all / a little / somewhat / a lot / I would not use one
+13. Before today, had you heard of a dermatoscope (the lighted magnifier doctors use to look at moles)? Yes / no / not sure
+
+**Last page:** "Thank you! Wear sunscreen every day. Before a skin check, ask the office whether to remove sunscreen or makeup. This survey is not medical advice: see a doctor about any spot that is new, changing, or looks different from your other spots."
+
+**Parent or guardian letter (13-17):** "Your teen is invited to take a 3-minute anonymous online survey for a high-school HOSA research project on sunscreen, makeup and skin checks. It asks about sunscreen habits and what people do before a skin check. It does not ask for names, photos or medical records, shows no medical images, and every question can be skipped. Results are shared only as totals. Taking part is voluntary and has no effect on grades. If you agree, please share the link with your teen (or sign and return the slip, if the school uses slips). Questions: \[advisor name and school contact\]."
+
+**Survey tally columns (workbook `Survey_Tally`; the example row is made up, delete it before real entries):**
+
+```csv
+response_id,date,consent_group,age_group,county,channel,sunscreen_days,products_used,ever_skin_check,plan_sunscreen,plan_makeup,told_what_to_remove,spot_photo,removed_before_photo,app_trust,heard_dermatoscope
+R001,2026-12-10,13-17_parent_yes,13-17,Hillsborough,school,3-4,regular;tinted,no,not_sure,wash_off,never_checked,no,,a_little,no
+```

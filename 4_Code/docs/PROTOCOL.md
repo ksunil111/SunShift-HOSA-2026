@@ -105,25 +105,23 @@ This version tests printed images only. A real-skin study is listed as future wo
 ## 8. Ethics and safety summary
 
 - Phantoms are public, de-identified archive images (ISIC, CC BY-NC 4.0). Attribute the archive.
-- The survey is anonymous, for adults 18+, voluntary, and collects no names, contacts or medical history.
+- The community survey (`docs/SURVEY.md`) is anonymous and voluntary, for ages 13+. Ages 13-17 take part only with a parent's or guardian's permission, using the method the advisor approves. It collects no names, contacts, photos or medical history and shows no medical images.
 - No one receives a diagnosis. Nothing in this study is medical advice.
 - Sunscreen products are used only on plastic squares, with gloves. Keep them away from eyes.
 
 ---
 
-## Appendix A: Anonymous community survey (adults 18+; about 2 minutes)
+## Appendix A: Community survey (v3, ages 13+)
 
-**Opening statement.** "We are high-school HOSA students studying sunscreen and skin photos. This survey is voluntary and anonymous: no names or contact information. You must be 18 or older. Completing it means you agree to take part. You may skip any question."
+The full survey is in `docs/SURVEY.md`: first page, Q0 consent, 13 questions, last page, parent letter, outcomes S1-S5, analysis rules and the tally columns. It replaces the v1 adults-only survey.
 
-1. On a typical summer week, on how many days do you put sunscreen on your face or arms? (0 / 1-2 / 3-4 / 5-6 / 7)
-2. What kind do you usually use? (chemical / regular SPF lotion / mineral (zinc or titanium) / tinted mineral / SPF makeup or tinted moisturiser / I don't know / none)
-3. Do you use a tinted sunscreen or makeup with SPF? (yes / no / not sure)
-4. Have you ever photographed a spot on your skin to show a doctor, use in telehealth, or check with an app? (yes, doctor or telehealth / yes, app / yes, both / no)
-5. If yes: did you remove sunscreen or makeup before taking the photo? (yes / no / don't remember / wasn't wearing any)
-6. Would you trust an app's result about a mole? (not at all / a little / somewhat / a lot)
-7. Optional: the first three digits of your ZIP code ___
+Summary:
 
-Tally the answers in the workbook `Survey_Tally` sheet. Report each proportion with n and a Wilson 95% CI. Do not report subgroups smaller than 10.
+- Tampa Bay residents aged 13 and older. Under-13s are excluded.
+- Ages 13-17 take part only with parent or guardian permission (parent-first link or school slips, as the advisor approves).
+- Anonymous: no names, emails, photos, free text or medical records. County only, no ZIP code.
+- Open Dec 9-27; target n = 150, minimum to report n = 100.
+- Tally the answers in the workbook `Survey_Tally` sheet. Report each proportion with n and a Wilson 95% CI. Do not report any group smaller than 10.
 
 ## Appendix B: Shelf audit form
 
